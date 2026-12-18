@@ -191,7 +191,12 @@ final class AppState: ObservableObject {
     func apply(profile: EQProfile) {
         var updated = settings
         updated.bands = EQParameters.normalised(profile.bands)
-        updated.preampDB = profile.preampDB
+        // With Auto on, recompute against the engine's real sample rate rather than trusting the
+        // preset's stored value, which may have been authored (or derived) for a different rate.
+        // With Auto off, the preset's own level is the point: honour it exactly.
+        updated.preampDB = updated.autoPreamp
+            ? EQEngine.suggestedPreampDB(for: updated.bands, sampleRate: engine.activeSampleRate)
+            : profile.preampDB
         updated.selectedProfileID = profile.id
         settings = updated
         statusMessage = "Loaded \(profile.name)"

@@ -323,30 +323,96 @@ public extension Theme {
         warning: RGBA(hex: 0xFF4D6D)
     )
 
-    /// Light confetti palette: magenta, violet, indigo and cyan on a lavender page.
-    static let confetti = Theme(
-        id: "confetti",
-        name: "Confetti",
-        background: RGBA(hex: 0xF8F5FF),
+    /// Glowing coals: deep red background shading up through orange to an amber curve.
+    static let ember = Theme(
+        id: "ember",
+        name: "Ember",
+        background: RGBA(hex: 0x1A0A05),
+        surface: RGBA(hex: 0x2B140A),
+        text: RGBA(hex: 0xFFEEDD),
+        secondaryText: RGBA(hex: 0xC99872),
+        accent: RGBA(hex: 0xFF5E1A),
+        grid: RGBA(hex: 0x4A2512),
+        curve: RGBA(hex: 0xFFB347),
+        preSpectrum: RGBA(hex: 0x7A4228, alpha: 0.9),
+        postSpectrum: RGBA(hex: 0xFF5E1A, alpha: 0.9),
+        spectrumGradient: [RGBA(hex: 0x8C1C06), RGBA(hex: 0xFF5E1A), RGBA(hex: 0xFFC94D)],
+        warning: RGBA(hex: 0xFFD54F)
+    )
+
+    /// Bright marigold on a cream page: red, orange and yellow with none of the usual blues.
+    static let marigold = Theme(
+        id: "marigold",
+        name: "Marigold",
+        background: RGBA(hex: 0xFFF4E0),
         surface: RGBA(hex: 0xFFFFFF),
-        text: RGBA(hex: 0x1E1B2E),
-        secondaryText: RGBA(hex: 0x6B6480),
-        accent: RGBA(hex: 0x7C3AED),
-        grid: RGBA(hex: 0xDCD6EA),
-        curve: RGBA(hex: 0x1E1B2E),
-        preSpectrum: RGBA(hex: 0xC9C2DB, alpha: 0.95),
-        postSpectrum: RGBA(hex: 0x7C3AED, alpha: 0.75),
-        spectrumGradient: [
-            RGBA(hex: 0xF72585), RGBA(hex: 0xB5179E), RGBA(hex: 0x7209B7),
-            RGBA(hex: 0x3A0CA3), RGBA(hex: 0x4361EE), RGBA(hex: 0x4CC9F0),
-        ],
-        warning: RGBA(hex: 0xDC2626)
+        text: RGBA(hex: 0x3A1F05),
+        secondaryText: RGBA(hex: 0x8A5A26),
+        accent: RGBA(hex: 0xF59E0B),
+        grid: RGBA(hex: 0xEAD7B0),
+        curve: RGBA(hex: 0xB45309),
+        preSpectrum: RGBA(hex: 0xE3C699, alpha: 0.95),
+        postSpectrum: RGBA(hex: 0xF59E0B, alpha: 0.8),
+        spectrumGradient: [RGBA(hex: 0xB91C1C), RGBA(hex: 0xF59E0B), RGBA(hex: 0xFACC15)],
+        warning: RGBA(hex: 0xB91C1C)
+    )
+
+    /// A dark, high-contrast blaze running from blood red through tangerine to a pale gold curve.
+    static let wildfire = Theme(
+        id: "wildfire",
+        name: "Wildfire",
+        background: RGBA(hex: 0x210A00),
+        surface: RGBA(hex: 0x3A1400),
+        text: RGBA(hex: 0xFFF2E0),
+        secondaryText: RGBA(hex: 0xD99766),
+        accent: RGBA(hex: 0xFF4500),
+        grid: RGBA(hex: 0x5A2300),
+        curve: RGBA(hex: 0xFFD23F),
+        preSpectrum: RGBA(hex: 0x8A3D1A, alpha: 0.9),
+        postSpectrum: RGBA(hex: 0xFF4500, alpha: 0.9),
+        spectrumGradient: [RGBA(hex: 0x7F0000), RGBA(hex: 0xFF4500), RGBA(hex: 0xFFD23F)],
+        warning: RGBA(hex: 0xFFE082)
+    )
+
+    /// Soft honey tones: a pale yellow page with amber and burnt-orange accents.
+    static let honeycomb = Theme(
+        id: "honeycomb",
+        name: "Honeycomb",
+        background: RGBA(hex: 0xFFFBEA),
+        surface: RGBA(hex: 0xFFF3C4),
+        text: RGBA(hex: 0x4A3200),
+        secondaryText: RGBA(hex: 0x9C7A2E),
+        accent: RGBA(hex: 0xE8A400),
+        grid: RGBA(hex: 0xEADFA0),
+        curve: RGBA(hex: 0xB7791F),
+        preSpectrum: RGBA(hex: 0xDCC684, alpha: 0.95),
+        postSpectrum: RGBA(hex: 0xE8A400, alpha: 0.8),
+        spectrumGradient: [RGBA(hex: 0xC2410C), RGBA(hex: 0xE8A400), RGBA(hex: 0xFDE047)],
+        warning: RGBA(hex: 0xC2410C)
+    )
+
+    /// Zesty citrus: a near-black page with crimson, amber and lemon in the analyser.
+    static let citrus = Theme(
+        id: "citrus",
+        name: "Citrus",
+        background: RGBA(hex: 0x200E00),
+        surface: RGBA(hex: 0x331700),
+        text: RGBA(hex: 0xFFF6DD),
+        secondaryText: RGBA(hex: 0xD2A765),
+        accent: RGBA(hex: 0xFFA000),
+        grid: RGBA(hex: 0x4F2A06),
+        curve: RGBA(hex: 0xFFEE58),
+        preSpectrum: RGBA(hex: 0x8A5A20, alpha: 0.9),
+        postSpectrum: RGBA(hex: 0xFFA000, alpha: 0.9),
+        spectrumGradient: [RGBA(hex: 0xD32F2F), RGBA(hex: 0xFFA000), RGBA(hex: 0xFFEE58)],
+        warning: RGBA(hex: 0xFFEE58)
     )
 
     /// Every theme shipped with the app, in menu order.
     static let all: [Theme] = [
         .midnight, .obsidian, .nord, .dracula, .synthwave, .forest, .solarizedLight, .mono,
-        .parola, .prism, .aurora, .sunset, .confetti,
+        .parola, .prism, .aurora, .sunset,
+        .ember, .marigold, .wildfire, .honeycomb, .citrus,
     ]
 
     static func theme(withID id: String) -> Theme {

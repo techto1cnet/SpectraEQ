@@ -14,7 +14,7 @@
 		</data>
 		<key>Resources/README.md</key>
 		<data>
-		9kZt0KqjBOsQN20EVj7q/LLUoUk=
+		2tLFU2QjSm7LALBVfhCFVCbJD4U=
 		</data>
 		<key>Resources/SpectraEQ.icns</key>
 		<data>
@@ -27,10 +27,10 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			397rtNLTvz2NipXVCvdWjkEYVyE=
+			nR2VlpvZbsS60Oh/EqZr2qJ152g=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"dfdeebb4d2d3bf3d8d8a95d50af7568e41185721" or cdhash H"d917ac153b682adc29cd0d8300d0fbf706ec3df4"</string>
+			<string>cdhash H"9d1d95969bd96ec4bad0e87f12a66bdaa275e768" or cdhash H"0db4a7dabb558781bf66a1a9eb9f48a2d336eaf1"</string>
 		</dict>
 		<key>Resources/LICENSE</key>
 		<dict>
@@ -50,7 +50,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NWOuOGg8hksMHZlDxJdHbqb9IgOCumzjoaShmPXBf8M=
+			5QABNV1nmL0HBIW7lbwel/FbnmnHwV6wZii8651zGVo=
 			</data>
 		</dict>
 		<key>Resources/SpectraEQ.icns</key>

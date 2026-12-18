@@ -19,7 +19,7 @@ install.
 | **AutoEq profiles** | 8,850 headphone and IEM corrections from [AutoEq](https://github.com/jaakkopasanen/AutoEq), bundled and searchable. |
 | **Import / export** | Reads and writes Equalizer APO / AutoEq `ParametricEQ.txt`. Also imports `GraphicEQ.txt` and fits it to ten bands. |
 | **Spectrum analyser** | Simultaneous pre-EQ and post-EQ curves, six drawing styles, four FFT windows, five resolutions. |
-| **Themes** | Thirteen full application themes, light and dark: eight single-hue themes, the red **Parola** theme, and four multicolour palettes (Prism, Aurora, Sunset, Confetti). |
+| **Themes** | Seventeen full application themes, light and dark: eight single-hue themes, the red **Parola** theme, three multicolour palettes (Prism, Aurora, Sunset), and a red/orange/yellow family (Ember, Marigold, Wildfire, Honeycomb, Citrus). |
 | **Audio format** | Pick the hardware sample rate and bit depth; the computed PCM bit rate is shown for each option. |
 
 ## Requirements

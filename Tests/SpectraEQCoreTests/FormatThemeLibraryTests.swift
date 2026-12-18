@@ -151,8 +151,20 @@ import Testing
         XCTAssertGreaterThan(parola.background.red, parola.background.blue * 2)
     }
 
+    @Test func testEmberFamilyStaysInRedOrangeYellow() {
+        for id in ["ember", "marigold", "wildfire", "honeycomb", "citrus"] {
+            let theme = Theme.theme(withID: id)
+            // The warm arc: red through orange to yellow, before green starts at 90°.
+            let colours = [theme.accent, theme.curve, theme.postSpectrum] + theme.spectrumGradient
+            for colour in colours {
+                let h = hue(colour)
+                XCTAssertTrue(h < 65 || h > 345, "\(theme.name) colour hue \(h) is outside red/orange/yellow")
+            }
+        }
+    }
+
     @Test func testMulticolourThemesSpanSeveralHues() {
-        for id in ["prism", "aurora", "sunset", "confetti"] {
+        for id in ["prism", "aurora", "sunset"] {
             let theme = Theme.theme(withID: id)
             XCTAssertGreaterThanOrEqual(theme.spectrumGradient.count, 5, "\(theme.name) needs a multi-stop palette")
             // Count distinct 30-degree hue buckets among the saturated stops.
