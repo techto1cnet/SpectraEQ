@@ -152,7 +152,7 @@ import Testing
     }
 
     @Test func testEmberFamilyStaysInRedOrangeYellow() {
-        for id in ["ember", "marigold", "wildfire", "honeycomb", "citrus"] {
+        for id in ["ember", "wildfire", "citrus"] {
             let theme = Theme.theme(withID: id)
             // The warm arc: red through orange to yellow, before green starts at 90°.
             let colours = [theme.accent, theme.curve, theme.postSpectrum] + theme.spectrumGradient

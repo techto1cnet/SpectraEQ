@@ -340,23 +340,6 @@ public extension Theme {
         warning: RGBA(hex: 0xFFD54F)
     )
 
-    /// Bright marigold on a cream page: red, orange and yellow with none of the usual blues.
-    static let marigold = Theme(
-        id: "marigold",
-        name: "Marigold",
-        background: RGBA(hex: 0xFFF4E0),
-        surface: RGBA(hex: 0xFFFFFF),
-        text: RGBA(hex: 0x3A1F05),
-        secondaryText: RGBA(hex: 0x8A5A26),
-        accent: RGBA(hex: 0xF59E0B),
-        grid: RGBA(hex: 0xEAD7B0),
-        curve: RGBA(hex: 0xB45309),
-        preSpectrum: RGBA(hex: 0xE3C699, alpha: 0.95),
-        postSpectrum: RGBA(hex: 0xF59E0B, alpha: 0.8),
-        spectrumGradient: [RGBA(hex: 0xB91C1C), RGBA(hex: 0xF59E0B), RGBA(hex: 0xFACC15)],
-        warning: RGBA(hex: 0xB91C1C)
-    )
-
     /// A dark, high-contrast blaze running from blood red through tangerine to a pale gold curve.
     static let wildfire = Theme(
         id: "wildfire",
@@ -372,23 +355,6 @@ public extension Theme {
         postSpectrum: RGBA(hex: 0xFF4500, alpha: 0.9),
         spectrumGradient: [RGBA(hex: 0x7F0000), RGBA(hex: 0xFF4500), RGBA(hex: 0xFFD23F)],
         warning: RGBA(hex: 0xFFE082)
-    )
-
-    /// Soft honey tones: a pale yellow page with amber and burnt-orange accents.
-    static let honeycomb = Theme(
-        id: "honeycomb",
-        name: "Honeycomb",
-        background: RGBA(hex: 0xFFFBEA),
-        surface: RGBA(hex: 0xFFF3C4),
-        text: RGBA(hex: 0x4A3200),
-        secondaryText: RGBA(hex: 0x9C7A2E),
-        accent: RGBA(hex: 0xE8A400),
-        grid: RGBA(hex: 0xEADFA0),
-        curve: RGBA(hex: 0xB7791F),
-        preSpectrum: RGBA(hex: 0xDCC684, alpha: 0.95),
-        postSpectrum: RGBA(hex: 0xE8A400, alpha: 0.8),
-        spectrumGradient: [RGBA(hex: 0xC2410C), RGBA(hex: 0xE8A400), RGBA(hex: 0xFDE047)],
-        warning: RGBA(hex: 0xC2410C)
     )
 
     /// Zesty citrus: a near-black page with crimson, amber and lemon in the analyser.
@@ -412,7 +378,7 @@ public extension Theme {
     static let all: [Theme] = [
         .midnight, .obsidian, .nord, .dracula, .synthwave, .forest, .solarizedLight, .mono,
         .parola, .prism, .aurora, .sunset,
-        .ember, .marigold, .wildfire, .honeycomb, .citrus,
+        .ember, .wildfire, .citrus,
     ]
 
     static func theme(withID id: String) -> Theme {
