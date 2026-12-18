@@ -12,19 +12,24 @@ public struct EQParameters: Equatable, Sendable {
     public var isBypassed: Bool
     /// Soft-knee peak limiter on the output stage.
     public var limiterEnabled: Bool
+    /// Stereo balance: -1 is left only, 0 is centered, +1 is right only. Attenuates the quieter
+    /// channel linearly; the louder channel stays at its own level. Has no effect below two channels.
+    public var balance: Double
 
     public init(
         bands: [EQBand] = EQBand.defaultBands(),
         preampDB: Double = 0,
         outputBoostDB: Double = 0,
         isBypassed: Bool = false,
-        limiterEnabled: Bool = true
+        limiterEnabled: Bool = true,
+        balance: Double = 0
     ) {
         self.bands = EQParameters.normalised(bands)
         self.preampDB = preampDB
         self.outputBoostDB = outputBoostDB
         self.isBypassed = isBypassed
         self.limiterEnabled = limiterEnabled
+        self.balance = min(max(balance, -1), 1)
     }
 
     /// Pads or truncates to the fixed band count so the audio thread can rely on the size.
@@ -123,6 +128,9 @@ public final class EQEngine: @unchecked Sendable {
 
     private var gain = Smoothed(1.0)
     private var bypassMix = Smoothed(0.0) // 0 = processed, 1 = dry
+    /// Per-channel multiplier derived from `EQParameters.balance`; only channels 0 and 1 use these.
+    private var balanceLeft = Smoothed(1.0)
+    private var balanceRight = Smoothed(1.0)
     private var limiterEnabled = true
     private var limiterEnvelope: Double = 1.0
 
@@ -213,6 +221,8 @@ public final class EQEngine: @unchecked Sendable {
         }
         gain.alpha = Smoothed.coefficient(timeConstant: 0.030, updateRate: self.sampleRate / Double(EQEngine.subBlock))
         bypassMix.alpha = Smoothed.coefficient(timeConstant: 0.015, updateRate: self.sampleRate / Double(EQEngine.subBlock))
+        balanceLeft.alpha = gain.alpha
+        balanceRight.alpha = gain.alpha
         crossfadeStep = Double(EQEngine.subBlock) / (EQEngine.crossfadeSeconds * self.sampleRate)
 
         applyImmediately(liveParameters)
@@ -245,7 +255,17 @@ public final class EQEngine: @unchecked Sendable {
         crossfadeTarget = 0
         gain.snap(to: pow(10.0, parameters.staticGainDB / 20.0))
         bypassMix.snap(to: parameters.isBypassed ? 1.0 : 0.0)
+        let balanceGains = EQEngine.balanceGains(parameters.balance)
+        balanceLeft.snap(to: balanceGains.left)
+        balanceRight.snap(to: balanceGains.right)
         limiterEnabled = parameters.limiterEnabled
+    }
+
+    /// Per-channel multipliers for a balance value: the channel the balance leans away from is
+    /// attenuated linearly to silence at the extreme, while the other stays at unity.
+    private static func balanceGains(_ balance: Double) -> (left: Double, right: Double) {
+        let clamped = min(max(balance, -1), 1)
+        return (left: clamped <= 0 ? 1 : 1 - clamped, right: clamped >= 0 ? 1 : 1 + clamped)
     }
 
     public var currentParameters: EQParameters { liveParameters }
@@ -302,6 +322,9 @@ public final class EQEngine: @unchecked Sendable {
 
         gain.target = pow(10.0, parameters.staticGainDB / 20.0)
         bypassMix.target = parameters.isBypassed ? 1.0 : 0.0
+        let balanceGains = EQEngine.balanceGains(parameters.balance)
+        balanceLeft.target = balanceGains.left
+        balanceRight.target = balanceGains.right
         limiterEnabled = parameters.limiterEnabled
 
         if needsCrossfade && crossfade == crossfadeTarget {
@@ -513,12 +536,20 @@ public final class EQEngine: @unchecked Sendable {
             let g = Float(gain.step())
             let dry = Float(bypassMix.step())
             let wet = 1 - dry
+            // Balance only means something with a left and a right channel; anything beyond that
+            // (or a mono stream) passes through at the plain output gain.
+            let left = Float(balanceLeft.step())
+            let right = Float(balanceRight.step())
 
             for channel in 0..<channels {
+                let channelGain: Float
+                if channels >= 2 && channel == 0 { channelGain = g * left }
+                else if channels >= 2 && channel == 1 { channelGain = g * right }
+                else { channelGain = g }
                 let out = buffer + channel * frames + offset
                 let dryPlane = dryScratch + channel * frames + offset
                 for frame in 0..<count {
-                    out[frame] = out[frame] * g * wet + dryPlane[frame] * dry
+                    out[frame] = out[frame] * channelGain * wet + dryPlane[frame] * dry
                 }
             }
 

@@ -16,6 +16,7 @@ install.
 | **10-band parametric EQ** | Peak, low/high shelf, low/high pass, band pass, notch and all-pass, each with frequency, gain and Q. |
 | **20 Hz – 20 kHz** | Every band's centre frequency is constrained to the audible range (and kept below Nyquist). |
 | **Output boost** | Independent preamp, and an output level set as a percentage of unity: 100 % is unchanged, moved in 10 % steps from 10 % to 300 %. An optional soft-knee limiter stops a boost from clipping. |
+| **Balance** | A slider shifts level between the left and right channels: the channel it leans away from is attenuated, the other stays at its own level. Has no effect on a mono output. |
 | **AutoEq profiles** | 8,850 headphone and IEM corrections from [AutoEq](https://github.com/jaakkopasanen/AutoEq), bundled and searchable. |
 | **Import / export** | Reads and writes Equalizer APO / AutoEq `ParametricEQ.txt`. Also imports `GraphicEQ.txt` and fits it to ten bands. |
 | **Spectrum analyser** | Simultaneous pre-EQ and post-EQ curves, six drawing styles, four FFT windows, five resolutions. |

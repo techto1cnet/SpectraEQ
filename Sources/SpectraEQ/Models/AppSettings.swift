@@ -13,6 +13,8 @@ struct AppSettings: Codable, Equatable {
     var limiterEnabled: Bool = true
     var autoPreamp: Bool = true
     var selectedProfileID: String? = EQProfile.flat.id
+    /// Stereo balance: -1 is left only, 0 is centered, +1 is right only.
+    var balance: Double = 0
 
     // Appearance
     var themeID: String = Theme.midnight.id
@@ -62,7 +64,8 @@ struct AppSettings: Codable, Equatable {
             preampDB: preampDB,
             outputBoostDB: outputBoostDB,
             isBypassed: isBypassed,
-            limiterEnabled: limiterEnabled
+            limiterEnabled: limiterEnabled,
+            balance: balance
         )
     }
 
@@ -90,6 +93,7 @@ struct AppSettings: Codable, Equatable {
         limiterEnabled = decode(.limiterEnabled, defaults.limiterEnabled)
         autoPreamp = decode(.autoPreamp, defaults.autoPreamp)
         selectedProfileID = try? container.decodeIfPresent(String.self, forKey: .selectedProfileID)
+        balance = min(max(decode(.balance, defaults.balance), -1), 1)
 
         themeID = decode(.themeID, defaults.themeID)
         analyzerStyle = decode(.analyzerStyle, defaults.analyzerStyle)

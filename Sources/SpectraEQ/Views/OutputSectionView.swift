@@ -34,6 +34,7 @@ struct OutputSectionView: View {
                 )
 
                 boostRow
+                balanceRow
 
                 Divider().overlay(theme.gridColor)
 
@@ -110,6 +111,50 @@ struct OutputSectionView: View {
             }
             .help("Overall level after equalisation. Each step is 10%; 100% leaves the level unchanged.")
         }
+    }
+
+    /// Stereo balance between the left and right channels. The channel the slider leans away from
+    /// is attenuated; the other stays at its own level, so centring it never changes the level.
+    @ViewBuilder
+    private var balanceRow: some View {
+        let value = Binding<Double>(
+            get: { state.settings.balance },
+            set: { state.settings.balance = min(max($0, -1), 1) }
+        )
+        let centered = abs(value.wrappedValue) < 0.005
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("Balance")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(theme.textColor)
+                Spacer()
+                Text(balanceLabel(value.wrappedValue))
+                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+            HStack(spacing: 8) {
+                Text("L")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(theme.secondaryTextColor)
+                Slider(value: value, in: -1...1, step: 0.05)
+                    .controlSize(.small)
+                Text("R")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(theme.secondaryTextColor)
+                Button("Center") { state.settings.balance = 0 }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(centered)
+                    .help("Return balance to center.")
+            }
+            .help("Shifts level between the left and right channels; the louder side stays unchanged.")
+        }
+    }
+
+    private func balanceLabel(_ value: Double) -> String {
+        if abs(value) < 0.005 { return "Center" }
+        let percent = Int((abs(value) * 100).rounded())
+        return value < 0 ? "L \(percent)%" : "R \(percent)%"
     }
 
     @ViewBuilder

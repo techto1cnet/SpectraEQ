@@ -267,6 +267,107 @@ import Testing
         XCTAssertEqual(20 * log10(Double(peak / 0.2)), -3, accuracy: 0.05)
     }
 
+    // MARK: Balance
+
+    /// Peak of one channel plane within a two-channel planar buffer.
+    private func channelPeak(_ buffer: [Float], frames: Int, channel: Int) -> Float {
+        var peak: Float = 0
+        for frame in 0..<frames { peak = max(peak, abs(buffer[channel * frames + frame])) }
+        return peak
+    }
+
+    @Test func testCenteredBalanceLeavesBothChannelsUnchanged() {
+        var parameters = EQParameters(bands: EQBand.defaultBands(), limiterEnabled: false, balance: 0)
+        for index in parameters.bands.indices { parameters.bands[index].isEnabled = false }
+
+        let frames = 1_024
+        let engine = EQEngine()
+        engine.prepare(sampleRate: sampleRate, channelCount: 2, maxFrames: frames)
+        engine.applyImmediately(parameters)
+
+        var input = [Float](repeating: 0, count: frames * 2)
+        for frame in 0..<frames {
+            let sample = Float(sin(Double(frame) * 0.05)) * 0.4
+            input[frame] = sample
+            input[frames + frame] = sample
+        }
+        let output = run(engine: engine, input: input, frames: frames, channels: 2)
+        XCTAssertEqual(channelPeak(output, frames: frames, channel: 0), 0.4, accuracy: 1e-5)
+        XCTAssertEqual(channelPeak(output, frames: frames, channel: 1), 0.4, accuracy: 1e-5)
+    }
+
+    @Test func testFullBalanceSilencesTheOppositeChannel() {
+        let frames = 1_024
+        var input = [Float](repeating: 0, count: frames * 2)
+        for frame in 0..<frames {
+            let sample = Float(sin(Double(frame) * 0.05)) * 0.4
+            input[frame] = sample
+            input[frames + frame] = sample
+        }
+
+        // Full left: the right channel is silenced, the left is untouched.
+        var left = EQParameters(bands: EQBand.defaultBands(), limiterEnabled: false, balance: -1)
+        for index in left.bands.indices { left.bands[index].isEnabled = false }
+        let leftEngine = EQEngine()
+        leftEngine.prepare(sampleRate: sampleRate, channelCount: 2, maxFrames: frames)
+        leftEngine.applyImmediately(left)
+        let leftOutput = run(engine: leftEngine, input: input, frames: frames, channels: 2)
+        XCTAssertEqual(channelPeak(leftOutput, frames: frames, channel: 0), 0.4, accuracy: 1e-5)
+        XCTAssertEqual(channelPeak(leftOutput, frames: frames, channel: 1), 0, accuracy: 1e-6)
+
+        // Full right: the mirror image.
+        var right = EQParameters(bands: EQBand.defaultBands(), limiterEnabled: false, balance: 1)
+        for index in right.bands.indices { right.bands[index].isEnabled = false }
+        let rightEngine = EQEngine()
+        rightEngine.prepare(sampleRate: sampleRate, channelCount: 2, maxFrames: frames)
+        rightEngine.applyImmediately(right)
+        let rightOutput = run(engine: rightEngine, input: input, frames: frames, channels: 2)
+        XCTAssertEqual(channelPeak(rightOutput, frames: frames, channel: 0), 0, accuracy: 1e-6)
+        XCTAssertEqual(channelPeak(rightOutput, frames: frames, channel: 1), 0.4, accuracy: 1e-5)
+    }
+
+    @Test func testPartialBalanceAttenuatesLinearly() {
+        var parameters = EQParameters(bands: EQBand.defaultBands(), limiterEnabled: false, balance: 0.5)
+        for index in parameters.bands.indices { parameters.bands[index].isEnabled = false }
+
+        let frames = 1_024
+        let engine = EQEngine()
+        engine.prepare(sampleRate: sampleRate, channelCount: 2, maxFrames: frames)
+        engine.applyImmediately(parameters)
+
+        var input = [Float](repeating: 0, count: frames * 2)
+        for frame in 0..<frames {
+            let sample = Float(sin(Double(frame) * 0.05)) * 0.4
+            input[frame] = sample
+            input[frames + frame] = sample
+        }
+        let output = run(engine: engine, input: input, frames: frames, channels: 2)
+        // Balance of +0.5 leans toward the right: the right stays put, the left is halved.
+        XCTAssertEqual(channelPeak(output, frames: frames, channel: 0), 0.2, accuracy: 1e-5)
+        XCTAssertEqual(channelPeak(output, frames: frames, channel: 1), 0.4, accuracy: 1e-5)
+    }
+
+    @Test func testBalanceHasNoEffectOnAMonoStream() {
+        var parameters = EQParameters(bands: EQBand.defaultBands(), limiterEnabled: false, balance: -1)
+        for index in parameters.bands.indices { parameters.bands[index].isEnabled = false }
+
+        let frames = 1_024
+        let engine = EQEngine()
+        engine.prepare(sampleRate: sampleRate, channelCount: 1, maxFrames: frames)
+        engine.applyImmediately(parameters)
+
+        var input = [Float](repeating: 0, count: frames)
+        for frame in 0..<frames { input[frame] = Float(sin(Double(frame) * 0.05)) * 0.4 }
+        let output = run(engine: engine, input: input, frames: frames, channels: 1)
+        XCTAssertEqual(channelPeak(output, frames: frames, channel: 0), 0.4, accuracy: 1e-5)
+    }
+
+    @Test func testBalanceClampsToItsRange() {
+        XCTAssertEqual(EQParameters(balance: -4).balance, -1)
+        XCTAssertEqual(EQParameters(balance: 4).balance, 1)
+        XCTAssertEqual(EQParameters(balance: 0.3).balance, 0.3, accuracy: 1e-9)
+    }
+
     @Test func testLimiterKeepsOutputWithinFullScale() {
         var parameters = EQParameters(
             bands: EQBand.defaultBands(), preampDB: 0, outputBoostDB: 24,
