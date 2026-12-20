@@ -1,0 +1,95 @@
+{
+  "": {
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/primary.swiftdeps"
+  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Models/AppSettings.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppSettings.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppSettings.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppSettings~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppSettings.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppSettings.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Models/AppState.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppState.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppState.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppState~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppState.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppState.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Models/SpectrumViewModel.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectrumViewModel.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectrumViewModel.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectrumViewModel~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectrumViewModel.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectrumViewModel.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/SelfTest.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SelfTest.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SelfTest.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SelfTest~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SelfTest.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SelfTest.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/SpectraEQApp.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectraEQApp.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectraEQApp.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectraEQApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectraEQApp.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/SpectraEQApp.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/Analog.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/Analog.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/Analog.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/Analog~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/Analog.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/Analog.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/AnalyzerView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AnalyzerView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AnalyzerView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AnalyzerView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AnalyzerView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AnalyzerView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/AppearanceView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppearanceView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppearanceView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppearanceView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppearanceView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/AppearanceView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/BandEditorView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/BandEditorView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/BandEditorView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/BandEditorView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/BandEditorView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/BandEditorView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/ContentView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ContentView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ContentView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ContentView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/MenuBarView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/MenuBarView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/MenuBarView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/MenuBarView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/MenuBarView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/MenuBarView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/OutputSectionView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/OutputSectionView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/OutputSectionView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/OutputSectionView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/OutputSectionView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/OutputSectionView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/ProfileBrowserView.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ProfileBrowserView.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ProfileBrowserView.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ProfileBrowserView~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ProfileBrowserView.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ProfileBrowserView.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/ThemeBridge.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ThemeBridge.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ThemeBridge.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ThemeBridge~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ThemeBridge.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ThemeBridge.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Views/ViewState.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ViewState.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ViewState.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ViewState~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ViewState.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQ.build/ViewState.dia"  }
+}

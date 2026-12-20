@@ -117,6 +117,23 @@ public struct Theme: Identifiable, Equatable, Hashable, Codable, Sendable {
 }
 
 public extension Theme {
+    /// A lamp-lit receiver dial: warm black glass, amber light and a cream pointer.
+    static let dial = Theme(
+        id: "dial",
+        name: "Amber Dial",
+        background: RGBA(hex: 0x14100A),
+        surface: RGBA(hex: 0x221B10),
+        text: RGBA(hex: 0xF6E7C1),
+        secondaryText: RGBA(hex: 0xB39A66),
+        accent: RGBA(hex: 0xFF8F1F),
+        grid: RGBA(hex: 0x5A4520),
+        curve: RGBA(hex: 0xFFF0C2),
+        preSpectrum: RGBA(hex: 0x6E5426, alpha: 0.8),
+        postSpectrum: RGBA(hex: 0xF5A623, alpha: 0.9),
+        spectrumGradient: [RGBA(hex: 0xC96A12), RGBA(hex: 0xF5A623), RGBA(hex: 0xFFC65C)],
+        warning: RGBA(hex: 0xFF4A2E)
+    )
+
     static let midnight = Theme(
         id: "midnight",
         name: "Midnight",
@@ -376,7 +393,7 @@ public extension Theme {
 
     /// Every theme shipped with the app, in menu order.
     static let all: [Theme] = [
-        .midnight, .obsidian, .nord, .dracula, .synthwave, .forest, .solarizedLight, .mono,
+        .dial, .midnight, .obsidian, .nord, .dracula, .synthwave, .forest, .solarizedLight, .mono,
         .parola, .prism, .aurora, .sunset,
         .ember, .wildfire, .citrus,
     ]

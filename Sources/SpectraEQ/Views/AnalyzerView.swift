@@ -88,11 +88,21 @@ struct AnalyzerView: View {
             .overlay(alignment: .topLeading) { readout(geometry: geometry) }
         }
         .background(theme.backgroundColor)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        // Lamp light falling from the top of the dial, then the reflection on the glass.
         .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(theme.gridColor.opacity(0.7), lineWidth: 1)
+            LinearGradient(colors: [theme.accentColor.opacity(0.12), .clear], startPoint: .top, endPoint: .center)
+                .allowsHitTesting(false)
         )
+        .overlay(
+            LinearGradient(
+                stops: [.init(color: .white.opacity(0.07), location: 0), .init(color: .clear, location: 0.35)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+            )
+            .allowsHitTesting(false)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 3))
+        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color(white: 0.08), lineWidth: 5))
+        .shadow(color: .white.opacity(0.45), radius: 0, y: 1)
     }
 
     // MARK: Interaction
@@ -144,19 +154,19 @@ struct AnalyzerView: View {
     private func readout(geometry: PlotGeometry) -> some View {
         if let hoverPoint {
             let frequency = geometry.frequency(forX: hoverPoint.x)
-            let db = state.responseDB(at: frequency)
+            let db = state.responseCurve()(frequency)
             HStack(spacing: 10) {
                 Label(formatFrequency(frequency), systemImage: "waveform")
                 Text(String(format: "%+.1f dB", db))
             }
-            .font(.system(size: 11, weight: .medium, design: .rounded))
+            .font(.scale(12))
             .foregroundStyle(theme.textColor)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(
-                Capsule().fill(theme.surfaceColor.opacity(0.9))
+                Rectangle().fill(theme.surfaceColor.opacity(0.95))
             )
-            .padding(10)
+            .padding(12)
         }
     }
 
@@ -185,9 +195,9 @@ struct AnalyzerView: View {
                 : "\(Int(frequency))"
             context.draw(
                 Text(label)
-                    .font(.system(size: 9, design: .rounded))
+                    .font(.scale(10))
                     .foregroundStyle(labelColor),
-                at: CGPoint(x: x + 2, y: plot.size.height - 8),
+                at: CGPoint(x: max(x + 2, 8), y: plot.size.height - 12),
                 anchor: .leading
             )
         }
@@ -210,9 +220,9 @@ struct AnalyzerView: View {
             if !isZero, abs(db) < range {
                 context.draw(
                     Text(String(format: "%+.0f", db))
-                        .font(.system(size: 9, design: .rounded))
+                        .font(.scale(10))
                         .foregroundStyle(labelColor),
-                    at: CGPoint(x: 4, y: y - 7),
+                    at: CGPoint(x: 9, y: y - 7),
                     anchor: .leading
                 )
             }
@@ -282,6 +292,12 @@ struct AnalyzerView: View {
                     : baseColor.color
                 context.fill(Path(rect), with: .color(color))
             }
+            // Slice the bars into lamp segments.
+            var gaps = Path()
+            for y in stride(from: height - 5, through: 0, by: -5) {
+                gaps.addRect(CGRect(x: 0, y: y, width: plot.size.width, height: 1.5))
+            }
+            context.fill(gaps, with: .color(theme.backgroundColor))
 
         case .line, .filled:
             var path = Path()
@@ -368,9 +384,9 @@ struct AnalyzerView: View {
             guard abs(band.gainDB) > 0.05 || !band.type.usesGain else { continue }
             var path = Path()
             var started = false
+            let response = state.bandResponseCurve(band)
             for pixel in stride(from: 0, through: width, by: 3) {
-                let frequency = plot.frequency(forX: CGFloat(pixel))
-                let db = state.bandResponseDB(band, at: frequency)
+                let db = response(plot.frequency(forX: CGFloat(pixel)))
                 let point = CGPoint(x: CGFloat(pixel), y: plot.y(forDB: db))
                 if started { path.addLine(to: point) } else { path.move(to: point); started = true }
             }
@@ -384,9 +400,9 @@ struct AnalyzerView: View {
 
         var path = Path()
         var started = false
+        let response = state.responseCurve()
         for pixel in stride(from: 0, through: width, by: 2) {
-            let frequency = plot.frequency(forX: CGFloat(pixel))
-            let db = state.responseDB(at: frequency)
+            let db = response(plot.frequency(forX: CGFloat(pixel)))
             let point = CGPoint(x: CGFloat(pixel), y: plot.y(forDB: db))
             if started { path.addLine(to: point) } else { path.move(to: point); started = true }
         }
@@ -424,7 +440,7 @@ struct AnalyzerView: View {
 
             context.draw(
                 Text("\(index + 1)")
-                    .font(.system(size: 8, weight: .bold, design: .rounded))
+                    .font(.scale(9))
                     .foregroundStyle(theme.backgroundColor),
                 at: position
             )

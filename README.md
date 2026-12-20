@@ -15,12 +15,13 @@ install.
 | **System-wide** | Captures everything your Mac plays with a Core Audio process tap, equalises it, and renders the result to your output device. No driver install, no reboot. |
 | **10-band parametric EQ** | Peak, low/high shelf, low/high pass, band pass, notch and all-pass, each with frequency, gain and Q. |
 | **20 Hz – 20 kHz** | Every band's centre frequency is constrained to the audible range (and kept below Nyquist). |
-| **Output boost** | Independent preamp, and an output level set as a percentage of unity: 100 % is unchanged, moved in 10 % steps from 10 % to 300 %. An optional soft-knee limiter stops a boost from clipping. |
+| **Output boost** | Independent preamp, and an output level in 1 dB steps from -30 dB to +24 dB, where 0 dB is unchanged. An optional soft-knee limiter stops a boost from clipping. |
 | **Balance** | A slider shifts level between the left and right channels: the channel it leans away from is attenuated, the other stays at its own level. Has no effect on a mono output. |
 | **AutoEq profiles** | 8,850 headphone and IEM corrections from [AutoEq](https://github.com/jaakkopasanen/AutoEq), bundled and searchable. |
 | **Import / export** | Reads and writes Equalizer APO / AutoEq `ParametricEQ.txt`. Also imports `GraphicEQ.txt` and fits it to ten bands. |
 | **Spectrum analyser** | Simultaneous pre-EQ and post-EQ curves, six drawing styles, four FFT windows, five resolutions. |
-| **Themes** | Fifteen full application themes, light and dark: eight single-hue themes, the red **Parola** theme, three multicolour palettes (Prism, Aurora, Sunset), and a red/orange/yellow family (Ember, Wildfire, Citrus). |
+| **Front panel** | Styled as vintage hi-fi hardware: silver, champagne or black brushed faceplate, knobs, faders and needle meters. Drag a knob up or down (Shift for fine steps); double-click to reset. |
+| **Themes** | Sixteen colour sets for the analyser display, including Amber Dial: eight single-hue themes, the red **Parola** theme, three multicolour palettes (Prism, Aurora, Sunset), and a red/orange/yellow family (Ember, Wildfire, Citrus). |
 | **Audio format** | Pick the hardware sample rate and bit depth; the computed PCM bit rate is shown for each option. |
 
 ## Requirements
@@ -34,7 +35,7 @@ an input source.
 
 ## Install
 
-Open `SpectraEQ-1.3.0.dmg` and drag **SpectraEQ** to **Applications**.
+Open `SpectraEQ-1.4.0.dmg` and drag **SpectraEQ** to **Applications**.
 
 The build is signed ad-hoc rather than with a Developer ID, so Gatekeeper will not open it on the
 first double-click. Right-click the app and choose **Open**, then confirm — or clear the quarantine
@@ -149,6 +150,7 @@ Resources/AutoEq.speqpack The bundled profile catalogue
 swift test --disable-xctest          # 149 unit tests
 build/SpectraEQ.app/Contents/MacOS/spectraeq-verify   # end-to-end checks
 build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp   # window and background checks
+build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp --controls   # drag and click the front panel
 ```
 
 `spectraeq-verify` measures what the shipped build actually does rather than asserting on internals:

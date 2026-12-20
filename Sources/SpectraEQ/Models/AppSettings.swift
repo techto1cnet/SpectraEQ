@@ -7,8 +7,8 @@ struct AppSettings: Codable, Equatable {
     // Equaliser
     var bands: [EQBand] = EQBand.defaultBands()
     var preampDB: Double = 0
-    /// Output level as a percentage of unity (100 % = 0 dB), moved in 10 % steps.
-    var outputBoostPercent: Double = OutputBoost.unityPercent
+    /// Output level in decibels (0 dB = unity), moved in 1 dB steps.
+    var outputBoostDB: Double = OutputBoost.unityDB
     var isBypassed: Bool = false
     var limiterEnabled: Bool = true
     var autoPreamp: Bool = true
@@ -17,7 +17,8 @@ struct AppSettings: Codable, Equatable {
     var balance: Double = 0
 
     // Appearance
-    var themeID: String = Theme.midnight.id
+    var faceplate: Faceplate = .silver
+    var themeID: String = Theme.dial.id
     var analyzerStyle: AnalyzerStyle = .gradientBars
     var analyzerResolution: AnalyzerResolution = .octaveTwelfth
     var analyzerWindow: AnalyzerWindow = .hann
@@ -49,9 +50,6 @@ struct AppSettings: Codable, Equatable {
 
     var theme: Theme { Theme.theme(withID: themeID) }
 
-    /// The boost in decibels, derived from the percentage the user sees.
-    var outputBoostDB: Double { OutputBoost.decibels(forPercent: outputBoostPercent) }
-
     /// Whether the selected input source is held exclusively.
     var inputSourceIsExclusive: Bool {
         guard let inputSourceUID else { return false }
@@ -81,13 +79,13 @@ struct AppSettings: Codable, Equatable {
 
         bands = EQParameters.normalised(decode(.bands, defaults.bands))
         preampDB = decode(.preampDB, defaults.preampDB)
-        // Settings written before the percentage control stored the boost in decibels.
+        // Builds 1.2-1.3 stored the boost as a percentage of unity; convert it to the nearest dB.
         let legacy = try? decoder.container(keyedBy: LegacyKeys.self)
-        if !container.contains(.outputBoostPercent),
-           let decibels = try? legacy?.decodeIfPresent(Double.self, forKey: .outputBoostDB) {
-            outputBoostPercent = OutputBoost.percent(forDecibels: decibels)
+        if !container.contains(.outputBoostDB),
+           let percent = try? legacy?.decodeIfPresent(Double.self, forKey: .outputBoostPercent) {
+            outputBoostDB = OutputBoost.decibels(forLegacyPercent: percent)
         } else {
-            outputBoostPercent = OutputBoost.snapped(decode(.outputBoostPercent, defaults.outputBoostPercent))
+            outputBoostDB = OutputBoost.snapped(decode(.outputBoostDB, defaults.outputBoostDB))
         }
         isBypassed = decode(.isBypassed, defaults.isBypassed)
         limiterEnabled = decode(.limiterEnabled, defaults.limiterEnabled)
@@ -95,7 +93,9 @@ struct AppSettings: Codable, Equatable {
         selectedProfileID = try? container.decodeIfPresent(String.self, forKey: .selectedProfileID)
         balance = min(max(decode(.balance, defaults.balance), -1), 1)
 
-        themeID = decode(.themeID, defaults.themeID)
+        faceplate = decode(.faceplate, defaults.faceplate)
+        // Settings saved before the analog front panel start on its matching dial colours.
+        themeID = container.contains(.faceplate) ? decode(.themeID, defaults.themeID) : defaults.themeID
         analyzerStyle = decode(.analyzerStyle, defaults.analyzerStyle)
         analyzerResolution = decode(.analyzerResolution, defaults.analyzerResolution)
         analyzerWindow = decode(.analyzerWindow, defaults.analyzerWindow)
@@ -130,7 +130,7 @@ struct AppSettings: Codable, Equatable {
 
 /// Keys that older builds wrote and that are no longer stored.
 private enum LegacyKeys: String, CodingKey {
-    case outputBoostDB
+    case outputBoostPercent
 }
 
 /// Reads and writes `AppSettings` as JSON in Application Support.

@@ -66,18 +66,18 @@ public final class ProfileLibrary {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !needle.isEmpty else { return Array(allProfiles.prefix(limit)) }
         let terms = needle.split(separator: " ").map(String.init)
-        return allProfiles.filter { profile in
+        // Rank once per match rather than lowercasing names on every sort comparison.
+        let matches = allProfiles.compactMap { profile -> (isPrefix: Bool, profile: EQProfile)? in
             let haystack = "\(profile.name) \(profile.category)".lowercased()
-            return terms.allSatisfy { haystack.contains($0) }
+            guard terms.allSatisfy({ haystack.contains($0) }) else { return nil }
+            return (haystack.hasPrefix(needle), profile)
         }
-        .sorted { lhs, rhs in
-            let lhsExact = lhs.name.lowercased().hasPrefix(needle)
-            let rhsExact = rhs.name.lowercased().hasPrefix(needle)
-            if lhsExact != rhsExact { return lhsExact }
-            return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+        return matches.sorted { lhs, rhs in
+            if lhs.isPrefix != rhs.isPrefix { return lhs.isPrefix }
+            return lhs.profile.name.localizedStandardCompare(rhs.profile.name) == .orderedAscending
         }
         .prefix(limit)
-        .map { $0 }
+        .map(\.profile)
     }
 
     // MARK: - Loading

@@ -1,0 +1,15 @@
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/AudioFormat.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/Biquad.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/BuiltInPresets.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/EQBand.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/EQEngine.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/EQProfile.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/FilterType.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/OutputBoost.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/OutputRouting.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/ProfileLibrary.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/ProfilePack.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/RealtimeSupport.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/ResamplingRing.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/SpectrumProcessor.swift
+/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQCore/Theme.swift

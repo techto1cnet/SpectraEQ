@@ -44,32 +44,3 @@ extension EnvironmentValues {
         set { self[ThemeKey.self] = newValue }
     }
 }
-
-/// A rounded, themed container used for every panel in the window.
-struct Panel<Content: View>: View {
-    @Environment(\.theme) private var theme
-    var title: String?
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if let title {
-                Text(title.uppercased())
-                    .font(.system(size: 10, weight: .semibold))
-                    .tracking(1.1)
-                    .foregroundStyle(theme.secondaryTextColor)
-            }
-            content
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(theme.surfaceColor)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(theme.gridColor.opacity(0.6), lineWidth: 1)
-        )
-    }
-}

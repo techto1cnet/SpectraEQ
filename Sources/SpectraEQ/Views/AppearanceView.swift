@@ -4,7 +4,7 @@ import SpectraEQCore
 /// Theme, analyser style and analyser calibration controls.
 struct AppearanceView: View {
     @EnvironmentObject private var state: AppState
-    @Environment(\.theme) private var theme
+    @Environment(\.faceplate) private var face
 
     private static let fftSizes = [1_024, 2_048, 4_096, 8_192]
     private static let curveRanges: [Double] = [6, 12, 18, 24, 30]
@@ -17,7 +17,19 @@ struct AppearanceView: View {
                     alignment: .leading,
                     spacing: 10
                 ) {
-                    labelled("Theme") {
+                    labelled("Faceplate") {
+                        Picker("", selection: Binding(
+                            get: { state.settings.faceplate },
+                            set: { state.settings.faceplate = $0 }
+                        )) {
+                            ForEach(Faceplate.allCases) { finish in
+                                Text(finish.rawValue).tag(finish)
+                            }
+                        }
+                        .labelsHidden()
+                    }
+
+                    labelled("Display Colours") {
                         Picker("", selection: Binding(
                             get: { state.settings.themeID },
                             set: { state.settings.themeID = $0 }
@@ -113,7 +125,7 @@ struct AppearanceView: View {
                             .controlSize(.small)
                             Text(String(format: "%.1f dB/oct", state.settings.analyzerTiltDBPerOctave))
                                 .font(.system(size: 10, design: .monospaced))
-                                .foregroundStyle(theme.secondaryTextColor)
+                                .foregroundStyle(face.subdued)
                                 .frame(width: 74, alignment: .trailing)
                         }
                         .help("3 dB per octave renders pink noise as a flat line.")
@@ -136,7 +148,7 @@ struct AppearanceView: View {
                 HStack(spacing: 10) {
                     Text("Analyser floor")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(theme.textColor)
+                        .foregroundStyle(face.ink)
                     Slider(
                         value: Binding(
                             get: { state.settings.analyzerFloorDB },
@@ -147,7 +159,7 @@ struct AppearanceView: View {
                     .controlSize(.small)
                     Text(String(format: "%.0f dB", state.settings.analyzerFloorDB))
                         .font(.system(size: 10, design: .monospaced))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                         .frame(width: 56, alignment: .trailing)
                 }
             }
@@ -160,10 +172,7 @@ struct AppearanceView: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title.uppercased())
-                .font(.system(size: 9, weight: .semibold))
-                .tracking(0.8)
-                .foregroundStyle(theme.secondaryTextColor)
+            Legend(text: title)
             content()
         }
     }

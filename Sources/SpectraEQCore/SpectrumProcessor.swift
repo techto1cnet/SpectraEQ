@@ -173,6 +173,8 @@ public final class SpectrumProcessor {
         binMagnitudes = [Float](repeating: 0, count: size / 2)
 
         buildBandMapping(fftSize: size)
+        // The spectrum is now empty, so the next tick has to transform even unchanged audio.
+        lastGeneration = 0
     }
 
     private func buildBandMapping(fftSize: Int) {
@@ -235,7 +237,7 @@ public final class SpectrumProcessor {
     /// - Returns: `true` when a new audio window was consumed.
     @discardableResult
     public func process(feed: AnalyzerFeed, deltaTime: Double) -> Bool {
-        guard let fftSetup, !centerFrequencies.isEmpty else { return false }
+        guard fftSetup != nil, !centerFrequencies.isEmpty else { return false }
 
         let size = timeBuffer.count
         var consumedNewData = false
@@ -252,7 +254,7 @@ public final class SpectrumProcessor {
         }
 
         let generation = feedBuffer.withUnsafeMutableBufferPointer { pointer -> UInt64 in
-            feed.read(into: pointer.baseAddress!)
+            feed.read(into: pointer.baseAddress!, unlessGeneration: lastGeneration)
         }
         guard generation != 0 else {
             // Nothing has ever been published; let the display decay to the floor.
@@ -262,11 +264,21 @@ public final class SpectrumProcessor {
         if generation != lastGeneration {
             lastGeneration = generation
             consumedNewData = true
+            transform()
         }
+        // The display refreshes faster than audio arrives; between windows only the ballistics move.
+        advanceBallistics(deltaTime: deltaTime)
+        return consumedNewData
+    }
+
+    /// Fills `binMagnitudes` from the newest samples in `feedBuffer`.
+    private func transform() {
+        guard let fftSetup else { return }
+        let size = timeBuffer.count
         timeBuffer.withUnsafeMutableBufferPointer { destination in
             feedBuffer.withUnsafeBufferPointer { source in
                 destination.baseAddress!.update(
-                    from: source.baseAddress! + (feed.window - size), count: size
+                    from: source.baseAddress! + (source.count - size), count: size
                 )
             }
         }
@@ -299,9 +311,6 @@ public final class SpectrumProcessor {
         let normalisation = Float(1.0 / (configuration.window.coherentGain * Double(size)))
         var scale = normalisation
         vDSP_vsmul(binMagnitudes, 1, &scale, &binMagnitudes, 1, vDSP_Length(size / 2))
-
-        advanceBallistics(deltaTime: deltaTime)
-        return consumedNewData
     }
 
     private func advanceBallistics(deltaTime: Double) {

@@ -2,153 +2,92 @@ import SwiftUI
 import SpectraEQAudio
 import SpectraEQCore
 
-/// Preamp, output boost, limiter and level meters.
+/// Level meters beside the preamp, output and balance knobs.
 struct OutputSectionView: View {
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var meter: LevelMeter
-    @Environment(\.theme) private var theme
+    @Environment(\.faceplate) private var face
 
     var body: some View {
         Panel(title: "Output") {
-            VStack(alignment: .leading, spacing: 14) {
-                gainRow(
-                    title: "Preamp",
-                    help: "Applied before the filters to leave headroom for boosts.",
-                    value: Binding(
-                        get: { state.settings.preampDB },
-                        set: { state.settings.preampDB = $0 }
-                    ),
-                    range: -30...12,
-                    accessory: AnyView(
-                        Toggle("Auto", isOn: Binding(
-                            get: { state.settings.autoPreamp },
-                            set: { newValue in
-                                state.settings.autoPreamp = newValue
-                                if newValue { state.recalculatePreamp() }
-                            }
-                        ))
-                        .toggleStyle(.checkbox)
-                        .controlSize(.small)
-                        .help("Keep the preamp set so the composite curve never exceeds 0 dB.")
-                    )
-                )
-
-                boostRow
-                balanceRow
-
-                Divider().overlay(theme.gridColor)
-
-                HStack(spacing: 18) {
-                    levelBar(title: "In", value: meter.levels.inputPeak)
-                    levelBar(title: "Out", value: meter.levels.outputPeak)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("LIMITER")
-                            .font(.system(size: 9, weight: .semibold))
-                            .tracking(0.8)
-                            .foregroundStyle(theme.secondaryTextColor)
-                        Text(
-                            meter.levels.limiterReductionDB < -0.05
-                                ? String(format: "%.1f dB", meter.levels.limiterReductionDB)
-                                : "—"
-                        )
-                        .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                        .foregroundStyle(
-                            meter.levels.limiterReductionDB < -1
-                                ? theme.warningColor
-                                : theme.textColor
-                        )
-                    }
+            HStack(alignment: .top, spacing: 0) {
+                HStack(spacing: 10) {
+                    NeedleMeter(title: "Input", peak: meter.levels.inputPeak)
+                    NeedleMeter(title: "Output", peak: meter.levels.outputPeak)
                 }
+                .padding(.top, 6)
+                Spacer(minLength: 8)
+                preampControl
+                Spacer(minLength: 8)
+                boostControl
+                Spacer(minLength: 8)
+                balanceControl
             }
         }
     }
 
-    /// Output boost as a percentage of unity, moved in 10 % steps. Shows the decibel equivalent
-    /// alongside so the amplitude ratio stays visible.
-    @ViewBuilder
-    private var boostRow: some View {
-        let percent = Binding<Double>(
-            get: { state.settings.outputBoostPercent },
-            set: { state.settings.outputBoostPercent = OutputBoost.snapped($0) }
-        )
-        let unity = percent.wrappedValue == OutputBoost.unityPercent
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text("Output Boost")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(theme.textColor)
-                Spacer()
-                Text(String(format: "%.0f%%  ·  %+.1f dB", percent.wrappedValue, state.settings.outputBoostDB))
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(theme.secondaryTextColor)
-                Toggle("Limiter", isOn: Binding(
+    private var preampControl: some View {
+        control(
+            "Preamp",
+            reading: String(format: "%+.1f dB", state.settings.preampDB),
+            knob: Knob(title: "Preamp", value: state.settings.preampDB, range: -30...12, resetValue: 0) {
+                state.settings.preampDB = $0
+            }
+        ) {
+            LampKey(title: "Auto", isOn: Binding(
+                get: { state.settings.autoPreamp },
+                set: { newValue in
+                    state.settings.autoPreamp = newValue
+                    if newValue { state.recalculatePreamp() }
+                }
+            ))
+            .help("Keep the preamp set so the composite curve never exceeds 0 dB.")
+        }
+        .help("Applied before the filters to leave headroom for boosts.")
+    }
+
+    /// Output boost in whole decibels, moved in 1 dB steps.
+    private var boostControl: some View {
+        control(
+            "Output",
+            reading: String(format: "%+.0f dB", state.settings.outputBoostDB),
+            knob: Knob(
+                title: "Output boost",
+                value: state.settings.outputBoostDB,
+                range: OutputBoost.minimumDB...OutputBoost.maximumDB,
+                resetValue: OutputBoost.unityDB
+            ) { state.settings.outputBoostDB = OutputBoost.snapped($0) }
+        ) {
+            HStack(spacing: 6) {
+                LampKey(title: "Limiter", isOn: Binding(
                     get: { state.settings.limiterEnabled },
                     set: { state.settings.limiterEnabled = $0 }
                 ))
-                .toggleStyle(.checkbox)
-                .controlSize(.small)
                 .help("Soft-knee peak limiter that prevents the boost from clipping.")
+                // Lights when the limiter is actually pulling the level down.
+                Lamp(isOn: meter.levels.limiterReductionDB < -0.5, color: face.warning)
+                    .help(String(format: "Limiting %.1f dB", meter.levels.limiterReductionDB))
+                Legend(text: "Peak", size: 7)
             }
-            HStack(spacing: 8) {
-                Slider(
-                    value: percent,
-                    in: OutputBoost.minimumPercent...OutputBoost.maximumPercent,
-                    step: OutputBoost.stepPercent
-                )
-                .controlSize(.small)
-                Stepper(
-                    "Output boost",
-                    value: percent,
-                    in: OutputBoost.minimumPercent...OutputBoost.maximumPercent,
-                    step: OutputBoost.stepPercent
-                )
-                .labelsHidden()
-                Button("100%") { state.settings.outputBoostPercent = OutputBoost.unityPercent }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .disabled(unity)
-                    .help("Return the output to unity gain.")
-            }
-            .help("Overall level after equalisation. Each step is 10%; 100% leaves the level unchanged.")
         }
+        .help("Overall level after equalisation. Each step is 1 dB; 0 dB leaves the level unchanged.")
     }
 
-    /// Stereo balance between the left and right channels. The channel the slider leans away from
+    /// Stereo balance between the left and right channels. The channel the knob leans away from
     /// is attenuated; the other stays at its own level, so centring it never changes the level.
-    @ViewBuilder
-    private var balanceRow: some View {
-        let value = Binding<Double>(
-            get: { state.settings.balance },
-            set: { state.settings.balance = min(max($0, -1), 1) }
-        )
-        let centered = abs(value.wrappedValue) < 0.005
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text("Balance")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(theme.textColor)
-                Spacer()
-                Text(balanceLabel(value.wrappedValue))
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(theme.secondaryTextColor)
+    private var balanceControl: some View {
+        control(
+            "Balance",
+            reading: balanceLabel(state.settings.balance),
+            knob: Knob(title: "Balance", value: state.settings.balance, range: -1...1, resetValue: 0) {
+                state.settings.balance = min(max(($0 * 20).rounded() / 20, -1), 1)
             }
-            HStack(spacing: 8) {
-                Text("L")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(theme.secondaryTextColor)
-                Slider(value: value, in: -1...1, step: 0.05)
-                    .controlSize(.small)
-                Text("R")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(theme.secondaryTextColor)
-                Button("Center") { state.settings.balance = 0 }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .disabled(centered)
-                    .help("Return balance to center.")
-            }
-            .help("Shifts level between the left and right channels; the louder side stays unchanged.")
+        ) {
+            Button("Center") { state.settings.balance = 0 }
+                .buttonStyle(KeyStyle())
+                .disabled(abs(state.settings.balance) < 0.005)
         }
+        .help("Shifts level between the left and right channels; the louder side stays unchanged.")
     }
 
     private func balanceLabel(_ value: Double) -> String {
@@ -157,62 +96,28 @@ struct OutputSectionView: View {
         return value < 0 ? "L \(percent)%" : "R \(percent)%"
     }
 
-    @ViewBuilder
-    private func gainRow(
-        title: String,
-        help: String,
-        value: Binding<Double>,
-        range: ClosedRange<Double>,
-        accessory: AnyView
+    private func control<Accessory: View>(
+        _ title: String,
+        reading: String,
+        knob: Knob,
+        @ViewBuilder accessory: () -> Accessory
     ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(title)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(theme.textColor)
-                Spacer()
-                Text(String(format: "%+.1f dB", value.wrappedValue))
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(theme.secondaryTextColor)
-                accessory
-            }
-            Slider(value: value, in: range)
-                .controlSize(.small)
-                .help(help)
+        VStack(spacing: 3) {
+            Legend(text: title)
+            knob
+            Text(reading)
+                .font(.scale(12))
+                .foregroundStyle(face.ink)
+            accessory()
         }
-    }
-
-    /// Peak meter with a decibel scale; silence collapses to nothing rather than to -∞.
-    @ViewBuilder
-    private func levelBar(title: String, value: Float) -> some View {
-        let db = value > 0 ? 20 * log10(Double(value)) : -120.0
-        let normalised = min(max((db + 60) / 60, 0), 1)
-
-        VStack(alignment: .leading, spacing: 3) {
-            Text(title.uppercased())
-                .font(.system(size: 9, weight: .semibold))
-                .tracking(0.8)
-                .foregroundStyle(theme.secondaryTextColor)
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(theme.gridColor.opacity(0.5))
-                    Capsule()
-                        .fill(db > -0.2 ? theme.warningColor : theme.accentColor)
-                        .frame(width: proxy.size.width * normalised)
-                }
-            }
-            .frame(width: 120, height: 7)
-            Text(db > -119 ? String(format: "%.1f dBFS", db) : "-∞")
-                .font(.system(size: 10, design: .monospaced))
-                .foregroundStyle(theme.secondaryTextColor)
-        }
+        .frame(width: 112)
     }
 }
 
 /// Output device and stream format controls.
 struct AudioSettingsView: View {
     @EnvironmentObject private var state: AppState
-    @Environment(\.theme) private var theme
+    @Environment(\.faceplate) private var face
 
     var body: some View {
         Panel(title: "Audio Device") {
@@ -251,23 +156,23 @@ struct AudioSettingsView: View {
 
                 Text(inputNote)
                     .font(.system(size: 10))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(face.subdued)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
                     Text("Current")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                     Text(state.currentFormatDescription)
                         .font(.system(size: 11, design: .monospaced))
-                        .foregroundStyle(theme.textColor)
+                        .foregroundStyle(face.ink)
                         .textSelection(.enabled)
                 }
 
                 if state.availableFormats.isEmpty {
                     Text("This device does not publish selectable stream formats.")
                         .font(.system(size: 11))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                 } else {
                     HStack(spacing: 10) {
                         Picker("Format", selection: Binding<AudioFormatDescriptor?>(
@@ -291,10 +196,10 @@ struct AudioSettingsView: View {
 
                     Text("Changing the hardware format restarts the audio engine.")
                         .font(.system(size: 10))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                 }
 
-                Divider().overlay(theme.gridColor)
+                Groove()
 
                 Toggle("Open at login", isOn: Binding(
                     get: { state.launchesAtLogin },

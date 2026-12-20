@@ -1,0 +1,12 @@
+{
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAudio/AudioDeviceManager.swift" : {
+    "abi-baseline-json" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio.abi.json",
+    "const-values" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio-primary.swiftconstvalues",
+    "dependencies" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio-primary.d",
+    "diagnostics" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio-primary.dia",
+    "objc-header" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio-Swift.h",
+    "swiftdoc" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio.swiftdoc",
+    "swiftmodule" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio.swiftmodule",
+    "swiftsourceinfo" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQAudio-t.build/Objects-normal/x86_64/SpectraEQAudio.swiftsourceinfo"
+  }
+}

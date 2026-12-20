@@ -1,0 +1,4 @@
+module SpectraEQAtomics {
+    umbrella header "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAtomics/include/SpectraEQAtomics.h"
+    export *
+}

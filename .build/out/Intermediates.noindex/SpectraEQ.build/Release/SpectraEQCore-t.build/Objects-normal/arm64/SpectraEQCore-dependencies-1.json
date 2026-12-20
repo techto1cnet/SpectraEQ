@@ -1,0 +1,439 @@
+[
+  {
+    "isFramework" : false,
+    "moduleName" : "Accelerate",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Accelerate-34REQHJ32FBYS.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Combine",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Combine-1GAYPLDTWN09A.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "CoreFoundation",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreFoundation-1EOO8S06E9NKB.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreGraphics",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreGraphics-1UYD1ZLPSVGY1.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "CoreVideo",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreVideo-2K8TE3NP70N5R.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Darwin",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Darwin-2LJ739Y50KA6L.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Dispatch",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Dispatch-1IECDBTDSFJR7.swiftmodule"
+  },
+  {
+    "isFramework" : true,
+    "moduleName" : "Foundation",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Foundation-32WGN8HFZT0X4.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "IOKit",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/IOKit-TVTD7UI2R2CE.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Metal",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Metal-3KVA4V3NHT2KI.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "ObjectiveC",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/ObjectiveC-22QQBFXQH7O2T.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Observation",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Observation-D7P0HF3UY1BC.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "Swift",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Swift-18VEXZ68J1XMX.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "System",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/System-AB06KDXROEMM.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "XPC",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/XPC-2IYDPFG56QOOE.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_Builtin_float",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_float-1N50RO8ZJMI7Q.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_Concurrency",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Concurrency-2ZQPTH6CS5XAU.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation1",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation1-2IP02FN6NW0CJ.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation2",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation2-2P8LV282V4FHP.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation3",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation3-1ZWTD71V7RU2K.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "_StringProcessing",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_StringProcessing-2DLV671OTM63F.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "os",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/os-SLWNUPMICMBY.swiftmodule"
+  },
+  {
+    "isFramework" : false,
+    "moduleName" : "simd",
+    "modulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/simd-2J56WFQJJ87GB.swiftmodule"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/Accelerate.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Accelerate-9B4IZZTL74SY7INTHBIF4E0N3.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Accelerate"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/CFNetwork.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CFNetwork-V0R38WIDFAJLOK0BD9RU3ZH6.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CFNetwork"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/CoreFoundation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreFoundation-9XIVAJUJMM8Y5D4D19FZTQLOL.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreFoundation"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/CoreGraphics.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreGraphics-DHJ1RUH1YX74NPR65522QNYQM.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreGraphics"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/CoreServices.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreServices-4UJZ8JQXA7J2ZGPHDC6KILJ91.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreServices"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/CoreVideo.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/CoreVideo-A1YGTX2G2B0LA87V7PN6RO7Y5.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "CoreVideo"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/Darwin.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Darwin-C0H2FDEXLT2PA86JQYVUFMAPK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Darwin"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/DiskArbitration.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/DiskArbitration-81N0K2369QIC342XAE56LPTUK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "DiskArbitration"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/dispatch.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Dispatch-DAD6B0GWC8IZAOIMCYVHV9893.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Dispatch"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/Foundation.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Foundation-1NO031X2G1YQHIHN6CNND0N0F.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Foundation"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/IOKit.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/IOKit-1I6W0ABNXNVDSSV2SG5FHK3Y7.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "IOKit"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/IOSurface.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/IOSurface-27HE13X2L01AMQ565TYNHDFD.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "IOSurface"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinBasic.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/MachO-9DUOXOKAHYYMBHAP2HCQABQL3.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "MachO"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/Metal.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Metal-145P8XUJ5JI1XRHV1D21YFI61.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Metal"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/ObjectiveC.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/ObjectiveC-24ENB5L8XJ846GJ9XIYW0ZZ6C.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ObjectiveC"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/OpenGL.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/OpenGL-EW9KP3Z2URLHU5PZROU3M5JAL.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "OpenGL"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/System\/Library\/Frameworks\/Security.framework\/Modules\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/Security-1JQ9C1PXH9WU9AXCO06DG813C.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "Security"
+  },
+  {
+    "clangModuleMapPath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/Intermediates.noindex\/GeneratedModuleMaps\/SpectraEQAtomics.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/Intermediates.noindex\/SwiftExplicitPrecompiledModules\/SpectraEQAtomics-78YWOU8BAR6ZKOEDU2YC0ZQ5W.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "SpectraEQAtomics"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/lib\/swift\/shims\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/SwiftShims-1S2LD47IHPICMSGXPMT96MJSB.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "SwiftShims"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/xpc.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/XPC-2LKRJXE3NCRGIHX1R1WVMT6YS.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "XPC"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinFoundation1.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_AvailabilityInternal-3AHAA8367UF2V2BZBB6XBJX4T.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_AvailabilityInternal"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_float-7WCG8NHC1DMN8PGPSILWTKF3R.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_float"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_intrinsics-BVY03J1X5N35LQ181HDI7TIOA.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_intrinsics"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_inttypes-5P4JBWZA6R5ZJU5YEJNBMBC70.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_inttypes"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_limits-7NB4RB30ZA1MGMB8NOWKKQ1WX.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_limits"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_stdarg-BNOKQ0APKTJB3AKBMSEVQ6R29.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdarg"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_stdatomic-R7951MLWR3IZDWDZVI49JMEO.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdatomic"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_stdbool-CN6ZT8SOSFO6FYS41RI4R7AN9.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdbool"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_stddef-RCY18NJ99FMI0NBZW949ZTYU.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stddef"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_stdint-AU5WH5RS7XZNVNH9Q99TLJUMK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_stdint"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_Builtin_tgmath-BDIR8EOQZGVXKV1QJ15M0D312.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_Builtin_tgmath"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinFoundation1.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation1-DIAWFR3JQQ99NU36PF0KAWVU8.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation1"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinFoundation2.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation2-4O9X1W3P5U7LWR4C7C2EY2A0Q.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation2"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinFoundation3.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_DarwinFoundation3-AYI9UNZ40F35K1RSM4W3ISZWA.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_DarwinFoundation3"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/lib\/swift\/shims\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/_SwiftConcurrencyShims-8JH7TY62RP4775L1M7KX12L9B.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "_SwiftConcurrencyShims"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/launch.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/launch-8O7TSKBQP0BE7RB62R5Q0KJRQ.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "launch"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/libDER\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/libDER-66XPX925RG4I59AYG7HBD3WDF.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "libDER"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/libkern.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/libkern-4ZPQAZNET76A7DA6XLU9H24HV.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "libkern"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/os-B8OVFFPFFB2U4JLW97KJ3H0X5.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/os_object-DMSQAG8R6QEG9JTGOBNKDHGCG.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os_object"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/os.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/os_workgroup-17C9Q27PDTWT10BCYSIROL2XK.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "os_workgroup"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/ptrauth-3IC0Z8EQ5FI5O881KQUKKH4JH.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ptrauth"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/usr\/lib\/clang\/21\/include\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/ptrcheck-30FY1YKRO4X3861P1PPXKDIKC.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "ptrcheck"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/simd\/module.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/simd-4K5ZBDSCV079DTOP32DQ8ZPDY.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "simd"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/c_standard_library.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/string_h-2DKOP3II8LJP6I1Z88HCD1RGJ.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "string_h"
+  },
+  {
+    "clangModuleMapPath" : "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX27.3.sdk\/usr\/include\/DarwinFoundation2.modulemap",
+    "clangModulePath" : "\/Users\/kunalpatel\/SpectraEQ\/SpectraEQ\/.build\/out\/SDKExplicitPrecompiledModules\/sys_types-BH52U08823INUOEGTYDB6N1IS.pcm",
+    "isBridgingHeaderDependency" : false,
+    "isFramework" : false,
+    "moduleName" : "sys_types"
+  }
+]

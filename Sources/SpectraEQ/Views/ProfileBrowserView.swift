@@ -6,7 +6,7 @@ import SpectraEQCore
 /// for the full AutoEq catalogue.
 struct ProfileMenu: View {
     @EnvironmentObject private var state: AppState
-    @Environment(\.theme) private var theme
+    @Environment(\.faceplate) private var face
 
     @ViewState private var showingBrowser = false
     @ViewState private var showingSavePrompt = false
@@ -17,11 +17,11 @@ struct ProfileMenu: View {
             Button {
                 showingBrowser = true
             } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "slider.horizontal.3")
+                HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(state.selectedProfileName)
                             .font(.system(size: 12, weight: .semibold))
+                            .textCase(nil)
                             .lineLimit(1)
                         Text(
                             state.isLibraryLoading
@@ -29,14 +29,16 @@ struct ProfileMenu: View {
                                 : "\(state.libraryProfileCount) profiles"
                         )
                         .font(.system(size: 9))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .textCase(nil)
+                        .foregroundStyle(face.subdued)
                     }
                     Image(systemName: "chevron.down")
                         .font(.system(size: 9, weight: .bold))
                 }
                 .frame(minWidth: 180, alignment: .leading)
+                .padding(.vertical, 2)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(KeyStyle())
             .help("Browse built-in presets and the bundled AutoEq catalogue")
 
             Menu {
@@ -64,13 +66,16 @@ struct ProfileMenu: View {
                 Image(systemName: "ellipsis.circle")
             }
             .menuStyle(.borderlessButton)
+            .tint(face.ink)
+            .foregroundStyle(face.ink)
             .frame(width: 28)
             .help("Profile actions")
         }
         .sheet(isPresented: $showingBrowser) {
             ProfileBrowserView()
                 .environmentObject(state)
-                .environment(\.theme, theme)
+                .environment(\.faceplate, face)
+                .preferredColorScheme(face.colorScheme)
         }
         .alert("Save Preset", isPresented: $showingSavePrompt) {
             TextField("Preset name", text: $presetName)
@@ -108,7 +113,7 @@ struct ProfileMenu: View {
 /// Searchable list over the whole profile library.
 struct ProfileBrowserView: View {
     @EnvironmentObject private var state: AppState
-    @Environment(\.theme) private var theme
+    @Environment(\.faceplate) private var face
     @Environment(\.dismiss) private var dismiss
 
     @ViewState private var query = ""
@@ -119,28 +124,31 @@ struct ProfileBrowserView: View {
     }
 
     var body: some View {
+        // Searching scans the whole catalogue, so do it once per redraw.
+        let matches = query.isEmpty || state.isLibraryLoading ? [] : results
+
         VStack(spacing: 0) {
             HStack {
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(face.subdued)
                 TextField("Search \(state.libraryProfileCount) profiles by model or measurement source", text: $query)
                     .textFieldStyle(.plain)
                     .font(.system(size: 13))
                 Button("Done") { dismiss() }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(KeyStyle())
                     .controlSize(.small)
             }
             .padding(12)
-            .background(theme.surfaceColor)
+            .background(face.plate[1])
 
-            Divider().overlay(theme.gridColor)
+            Groove()
 
             if state.isLibraryLoading {
                 VStack(spacing: 10) {
                     ProgressView()
                     Text("Loading the AutoEq catalogue…")
                         .font(.system(size: 12))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if query.isEmpty {
@@ -155,47 +163,47 @@ struct ProfileBrowserView: View {
                     }
                 }
                 .listStyle(.inset)
-            } else if results.isEmpty {
+            } else if matches.isEmpty {
                 VStack(spacing: 6) {
                     Image(systemName: "questionmark.circle")
                         .font(.system(size: 26))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                     Text("Nothing matched “\(query)”")
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
-                    ForEach(results) { profile in
+                    ForEach(matches) { profile in
                         row(profile)
                     }
                 }
                 .listStyle(.inset)
             }
 
-            Divider().overlay(theme.gridColor)
+            Groove()
 
             HStack {
                 if let provenance = state.catalogueProvenance {
                     Text("Catalogue: \(provenance)")
                         .font(.system(size: 10))
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(face.subdued)
                         .textSelection(.enabled)
                 }
                 Spacer()
                 if !state.libraryWarnings.isEmpty {
                     Text("\(state.libraryWarnings.count) profile warnings")
                         .font(.system(size: 10))
-                        .foregroundStyle(theme.warningColor)
+                        .foregroundStyle(face.warning)
                         .help(state.libraryWarnings.prefix(8).joined(separator: "\n"))
                 }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(theme.surfaceColor)
+            .background(face.plate[1])
         }
         .frame(width: 620, height: 520)
-        .background(theme.backgroundColor)
+        .background(face.plate[0])
     }
 
     @ViewBuilder
@@ -206,11 +214,11 @@ struct ProfileBrowserView: View {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: isActive ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isActive ? theme.accentColor : theme.secondaryTextColor.opacity(0.5))
+                    .foregroundStyle(isActive ? face.lamp : face.subdued.opacity(0.5))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(profile.name)
                         .font(.system(size: 12, weight: isActive ? .semibold : .regular))
-                        .foregroundStyle(theme.textColor)
+                        .foregroundStyle(face.ink)
                     HStack(spacing: 6) {
                         Text(profile.category.isEmpty ? profile.origin.displayName : profile.category)
                         Text("·")
@@ -219,7 +227,7 @@ struct ProfileBrowserView: View {
                         Text(String(format: "preamp %.1f dB", profile.preampDB))
                     }
                     .font(.system(size: 10))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(face.subdued)
                 }
                 Spacer()
                 if profile.origin.isDeletable {
@@ -229,7 +237,7 @@ struct ProfileBrowserView: View {
                         Image(systemName: "trash")
                     }
                     .buttonStyle(.borderless)
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(face.subdued)
                     .help("Delete this profile")
                 }
             }

@@ -30,12 +30,22 @@ enum SelfTest {
         if let flag = CommandLine.arguments.firstIndex(of: "--theme"), flag + 1 < CommandLine.arguments.count {
             state.settings.themeID = CommandLine.arguments[flag + 1]
         }
+        if let flag = CommandLine.arguments.firstIndex(of: "--finish"), flag + 1 < CommandLine.arguments.count,
+           let finish = Faceplate(rawValue: CommandLine.arguments[flag + 1]) {
+            state.settings.faceplate = finish
+        }
         state.feedSelfTestAudio()
         await wait(1)
         check(delegate.window?.isVisible == true, "window opens")
         check(state.selectedProfileName.contains("HD 600"), "loaded profile keeps its name")
         check(NSApp.activationPolicy() == .regular, "Dock icon shows while the window is open")
         snapshot("main.png")
+        if CommandLine.arguments.contains("--controls"), let window = delegate.window {
+            let passed = await ControlTest.run(window: window, state: state)
+            snapshot("controls.png")
+            fflush(stdout)
+            exit(passed && !failed ? 0 : 1)
+        }
         state.showsSettings = true
         await wait(0.6)
         snapshot("settings.png")

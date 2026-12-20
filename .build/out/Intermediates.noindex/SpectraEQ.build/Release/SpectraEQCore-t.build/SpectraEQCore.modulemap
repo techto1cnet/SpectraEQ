@@ -1,0 +1,4 @@
+module SpectraEQCore {
+header "SpectraEQCore-Swift.h"
+export *
+}

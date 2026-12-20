@@ -1,0 +1,29 @@
+{
+  "": {
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/primary.swiftdeps"
+  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAudio/AudioDeviceManager.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioDeviceManager.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioDeviceManager.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioDeviceManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioDeviceManager.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioDeviceManager.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAudio/AudioTapEngine.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioTapEngine.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioTapEngine.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioTapEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioTapEngine.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/AudioTapEngine.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAudio/CoreAudioSupport.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/CoreAudioSupport.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/CoreAudioSupport.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/CoreAudioSupport~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/CoreAudioSupport.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/CoreAudioSupport.dia"  },
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQAudio/InputCapture.swift": {
+    "dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/InputCapture.d",
+    "object": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/InputCapture.swift.o",
+    "swiftmodule": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/InputCapture~partial.swiftmodule",
+    "swift-dependencies": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/InputCapture.swiftdeps",
+    "diagnostics": "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/index-build/arm64-apple-macosx/debug/SpectraEQAudio.build/InputCapture.dia"  }
+}

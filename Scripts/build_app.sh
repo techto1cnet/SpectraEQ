@@ -13,7 +13,7 @@ ROOT="$(pwd)"
 
 APP_NAME="SpectraEQ"
 BUNDLE_ID="com.spectraeq.app"
-VERSION="1.3.0"
+VERSION="1.4.0"
 BUILD_NUMBER="$(date +%Y%m%d)"
 MIN_MACOS="14.2"
 
@@ -66,6 +66,8 @@ mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources/Profiles"
 cp "$BIN_PATH/$APP_NAME" "$CONTENTS/MacOS/$APP_NAME"
 cp "$BIN_PATH/spectraeq-verify" "$CONTENTS/MacOS/spectraeq-verify"
 chmod +x "$CONTENTS/MacOS/$APP_NAME" "$CONTENTS/MacOS/spectraeq-verify"
+# Drop local symbols, roughly halving the binaries. Must happen before signing.
+strip -x "$CONTENTS/MacOS/$APP_NAME" "$CONTENTS/MacOS/spectraeq-verify"
 
 if [[ ! -f "$ROOT/Resources/AutoEq.speqpack" ]]; then
     echo "error: Resources/AutoEq.speqpack is missing — run Scripts/build_profile_pack.sh first" >&2

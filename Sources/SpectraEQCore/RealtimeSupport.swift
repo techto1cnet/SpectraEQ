@@ -27,6 +27,13 @@ public final class RealtimeMailbox<Value>: @unchecked Sendable {
         os_unfair_lock_unlock(lock)
     }
 
+    /// Audio-thread send. Drops the value rather than waiting if the lock is busy.
+    public func tryPost(_ value: Value) {
+        guard os_unfair_lock_trylock(lock) else { return }
+        pending = value
+        os_unfair_lock_unlock(lock)
+    }
+
     /// Called from the audio thread. Returns `nil` if there is nothing new or the lock was busy.
     public func take() -> Value? {
         guard os_unfair_lock_trylock(lock) else { return nil }
@@ -155,13 +162,15 @@ public final class AnalyzerFeed: @unchecked Sendable {
         }
     }
 
-    /// Consumer entry point. Returns the generation that was copied, or 0 if nothing is ready yet.
+    /// Consumer entry point. Returns the current generation, or 0 if nothing is ready yet.
+    ///
+    /// The window is only copied when its generation differs from `lastSeen`.
     @discardableResult
-    public func read(into destination: UnsafeMutablePointer<Float>) -> UInt64 {
+    public func read(into destination: UnsafeMutablePointer<Float>, unlessGeneration lastSeen: UInt64 = 0) -> UInt64 {
         os_unfair_lock_lock(lock)
         defer { os_unfair_lock_unlock(lock) }
         guard hasPublished else { return 0 }
-        destination.update(from: published, count: window)
+        if generation != lastSeen { destination.update(from: published, count: window) }
         return generation
     }
 

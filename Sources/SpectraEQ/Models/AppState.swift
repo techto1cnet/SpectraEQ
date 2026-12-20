@@ -137,7 +137,10 @@ final class AppState: ObservableObject {
         if let resources = Bundle.main.resourceURL {
             let candidate = resources.appendingPathComponent("Profiles", isDirectory: true)
             if FileManager.default.fileExists(atPath: candidate.path) { return candidate }
-            if FileManager.default.fileExists(atPath: resources.path) { return resources }
+            // A bare SwiftPM executable also has a "resource" folder, so require the pack itself.
+            if FileManager.default.fileExists(atPath: resources.appendingPathComponent("AutoEq.speqpack").path) {
+                return resources
+            }
         }
         // Running from a SwiftPM build directory rather than a bundle.
         let repositoryResources = URL(fileURLWithPath: #filePath)
@@ -300,7 +303,7 @@ final class AppState: ObservableObject {
         var updated = settings
         updated.bands = EQBand.defaultBands()
         updated.preampDB = 0
-        updated.outputBoostPercent = OutputBoost.unityPercent
+        updated.outputBoostDB = OutputBoost.unityDB
         updated.selectedProfileID = EQProfile.flat.id
         settings = updated
         statusMessage = "Reset to flat"
@@ -313,21 +316,17 @@ final class AppState: ObservableObject {
         statusMessage = String(format: "Preamp set to %.1f dB", settings.preampDB)
     }
 
-    /// Composite response in dB at a frequency, for the curve drawing code.
-    func responseDB(at frequency: Double) -> Double {
-        EQEngine.magnitudeDB(
-            of: settings.parameters,
-            at: frequency,
-            sampleRate: max(engine.activeSampleRate, 44_100),
-            includeStaticGain: false
-        )
+    /// Composite response in dB against frequency, for the curve drawing code.
+    func responseCurve() -> (Double) -> Double {
+        guard !settings.isBypassed else { return { _ in 0 } }
+        return EQEngine.responseFunction(for: settings.bands, sampleRate: responseSampleRate)
     }
 
-    func bandResponseDB(_ band: EQBand, at frequency: Double) -> Double {
-        EQEngine.magnitudeDB(
-            ofBand: band, at: frequency, sampleRate: max(engine.activeSampleRate, 44_100)
-        )
+    func bandResponseCurve(_ band: EQBand) -> (Double) -> Double {
+        EQEngine.responseFunction(for: [band], sampleRate: responseSampleRate)
     }
+
+    private var responseSampleRate: Double { max(engine.activeSampleRate, 44_100) }
 
     // MARK: Engine control
 
@@ -337,8 +336,8 @@ final class AppState: ObservableObject {
         startedInputUID = availableInputUID
         if let startedInputUID, AVCaptureDevice.authorizationStatus(for: .audio) != .authorized {
             // Ask first; opening the device without permission would only deliver silence.
-            AVCaptureDevice.requestAccess(for: .audio) { granted in
-                Task { @MainActor [weak self] in
+            AVCaptureDevice.requestAccess(for: .audio) { [weak self] granted in
+                Task { @MainActor in
                     guard let self, self.wantsEngine, self.startedInputUID == startedInputUID else { return }
                     if granted {
                         self.startEngine()

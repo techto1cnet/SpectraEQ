@@ -1,30 +1,25 @@
 import Foundation
 
-/// The output boost control, expressed as a percentage of unity gain.
+/// The output boost control, in whole decibels.
 ///
-/// 100 % is unity (0 dB). The control moves in steps of 10 %, and each step is an amplitude
-/// ratio: 110 % is about +0.8 dB, 200 % is about +6.0 dB, 50 % is about -6.0 dB.
+/// 0 dB is unity. The control moves in 1 dB steps from -30 dB to +24 dB.
 public enum OutputBoost {
-    public static let unityPercent: Double = 100
-    public static let minimumPercent: Double = 10
-    public static let maximumPercent: Double = 300
-    public static let stepPercent: Double = 10
+    public static let unityDB: Double = 0
+    public static let minimumDB: Double = -30
+    public static let maximumDB: Double = 24
+    public static let stepDB: Double = 1
 
-    /// Snaps a value to the nearest 10 % step and clamps it into the supported range.
-    public static func snapped(_ percent: Double) -> Double {
-        guard percent.isFinite else { return unityPercent }
-        let stepped = (percent / stepPercent).rounded() * stepPercent
-        return min(max(stepped, minimumPercent), maximumPercent)
+    /// Snaps a value to the nearest whole-decibel step and clamps it into the supported range.
+    public static func snapped(_ decibels: Double) -> Double {
+        guard decibels.isFinite else { return unityDB }
+        let stepped = (decibels / stepDB).rounded() * stepDB
+        return min(max(stepped, minimumDB), maximumDB)
     }
 
-    /// Gain in decibels for a percentage, after snapping to the supported range.
-    public static func decibels(forPercent percent: Double) -> Double {
-        20 * log10(snapped(percent) / 100)
-    }
-
-    /// Percentage for a gain in decibels, for migrating settings saved in dB.
-    public static func percent(forDecibels decibels: Double) -> Double {
-        guard decibels.isFinite else { return unityPercent }
-        return snapped(100 * pow(10, decibels / 20))
+    /// Converts a boost saved as a percentage of unity (100 % = 0 dB) by builds 1.2-1.3 into the
+    /// nearest supported decibel step.
+    public static func decibels(forLegacyPercent percent: Double) -> Double {
+        guard percent.isFinite, percent > 0 else { return unityDB }
+        return snapped(20 * log10(percent / 100))
     }
 }

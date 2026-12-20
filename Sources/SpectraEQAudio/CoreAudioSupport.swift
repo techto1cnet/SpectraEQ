@@ -108,7 +108,7 @@ public enum AudioObjectProperty {
         var address = address
         var mutableSize = size
         var buffer = [T](unsafeUninitializedCapacity: count) { _, initialised in initialised = count }
-        try buffer.withUnsafeMutableBufferPointer { pointer in
+        _ = try buffer.withUnsafeMutableBufferPointer { pointer in
             try checkStatus(
                 AudioObjectGetPropertyData(object, &address, 0, nil, &mutableSize, pointer.baseAddress!),
                 "AudioObjectGetPropertyData(\(fourCharacterCode(address.mSelector)))"

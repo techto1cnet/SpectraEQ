@@ -5,51 +5,45 @@ import Testing
 @Suite final class OutputBoostTests {
 
     @Test func testUnityIsZeroDecibels() {
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 100), 0, accuracy: 1e-9)
+        XCTAssertEqual(OutputBoost.unityDB, 0)
+        XCTAssertEqual(OutputBoost.snapped(0), 0)
     }
 
-    @Test func testEachStepIsAnAmplitudeRatio() {
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 110), 0.8279, accuracy: 0.001)
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 200), 6.0206, accuracy: 0.001)
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 50), -6.0206, accuracy: 0.001)
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 10), -20, accuracy: 1e-9)
-        XCTAssertEqual(OutputBoost.decibels(forPercent: 300), 9.5424, accuracy: 0.001)
-    }
-
-    @Test func testValuesSnapToTheTenPercentGrid() {
-        XCTAssertEqual(OutputBoost.snapped(104), 100)
-        XCTAssertEqual(OutputBoost.snapped(106), 110)
-        XCTAssertEqual(OutputBoost.snapped(115), 120)
-        XCTAssertEqual(OutputBoost.snapped(100 + 10), 110)
+    @Test func testValuesSnapToWholeDecibels() {
+        XCTAssertEqual(OutputBoost.snapped(2.4), 2)
+        XCTAssertEqual(OutputBoost.snapped(2.6), 3)
+        XCTAssertEqual(OutputBoost.snapped(-2.6), -3)
+        XCTAssertEqual(OutputBoost.snapped(6), 6)
     }
 
     @Test func testValuesClampToTheSupportedRange() {
-        XCTAssertEqual(OutputBoost.snapped(0), OutputBoost.minimumPercent)
-        XCTAssertEqual(OutputBoost.snapped(-40), OutputBoost.minimumPercent)
-        XCTAssertEqual(OutputBoost.snapped(999), OutputBoost.maximumPercent)
-        XCTAssertEqual(OutputBoost.snapped(.nan), OutputBoost.unityPercent)
+        XCTAssertEqual(OutputBoost.snapped(-99), OutputBoost.minimumDB)
+        XCTAssertEqual(OutputBoost.snapped(99), OutputBoost.maximumDB)
+        XCTAssertEqual(OutputBoost.snapped(.nan), OutputBoost.unityDB)
+        XCTAssertEqual(OutputBoost.snapped(.infinity), OutputBoost.unityDB)
     }
 
     @Test func testEveryStepIsReachableFromUnity() {
         var steps: [Double] = []
-        var value = OutputBoost.minimumPercent
-        while value <= OutputBoost.maximumPercent {
+        var value = OutputBoost.minimumDB
+        while value <= OutputBoost.maximumDB {
             steps.append(value)
-            value += OutputBoost.stepPercent
+            value += OutputBoost.stepDB
         }
-        XCTAssertEqual(steps.count, 30)
-        XCTAssertTrue(steps.contains(OutputBoost.unityPercent))
+        XCTAssertEqual(steps.count, 55)
+        XCTAssertTrue(steps.contains(OutputBoost.unityDB))
         for step in steps {
             XCTAssertEqual(OutputBoost.snapped(step), step)
         }
     }
 
-    @Test func testDecibelSettingsMigrateToTheNearestPercent() {
-        XCTAssertEqual(OutputBoost.percent(forDecibels: 0), 100)
-        XCTAssertEqual(OutputBoost.percent(forDecibels: 6), 200)
-        XCTAssertEqual(OutputBoost.percent(forDecibels: -6), 50)
-        // Saved boosts above the new ceiling are kept at its limit rather than dropped.
-        XCTAssertEqual(OutputBoost.percent(forDecibels: 24), OutputBoost.maximumPercent)
-        XCTAssertEqual(OutputBoost.percent(forDecibels: -.infinity), OutputBoost.unityPercent)
+    @Test func testPercentSettingsMigrateToTheNearestDecibel() {
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 100), 0)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 200), 6)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 50), -6)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 150), 4)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 300), 10)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: 0), 0)
+        XCTAssertEqual(OutputBoost.decibels(forLegacyPercent: .nan), 0)
     }
 }

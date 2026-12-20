@@ -413,7 +413,7 @@ public final class EQEngine: @unchecked Sendable {
         pendingLevels.inputPeak = inputPeak
         pendingLevels.outputPeak = outputPeak
         pendingLevels.limiterReductionDB = Float(20.0 * log10(max(limiterEnvelope, 1e-6)))
-        levelMailbox.post(pendingLevels)
+        levelMailbox.tryPost(pendingLevels)
     }
 
     private func monoSum(
@@ -596,26 +596,35 @@ public final class EQEngine: @unchecked Sendable {
 public extension EQEngine {
     /// Combined magnitude response of a parameter set, in decibels, including preamp and boost.
     ///
-    /// Pure function — safe to call from the UI thread.
+    /// Pure function — safe to call from the UI thread. To evaluate many frequencies, use
+    /// `responseFunction(for:sampleRate:)`, which designs the filters only once.
     static func magnitudeDB(
         of parameters: EQParameters,
         at frequency: Double,
         sampleRate: Double,
         includeStaticGain: Bool = true
     ) -> Double {
-        var total = includeStaticGain ? parameters.staticGainDB : 0
-        guard !parameters.isBypassed else { return includeStaticGain ? 0 : 0 }
-        for band in parameters.bands where band.isEnabled {
-            let coefficients = BiquadDesign.coefficients(
-                type: band.type,
-                frequency: band.frequency,
-                gainDB: band.type.usesGain ? band.gainDB : 0,
-                q: band.q,
-                sampleRate: sampleRate
-            )
-            total += coefficients.magnitudeDB(at: frequency, sampleRate: sampleRate)
+        guard !parameters.isBypassed else { return 0 }
+        let staticGain = includeStaticGain ? parameters.staticGainDB : 0
+        return staticGain + responseFunction(for: parameters.bands, sampleRate: sampleRate)(frequency)
+    }
+
+    /// Designs the enabled bands once and returns their combined response in dB at a frequency.
+    static func responseFunction(for bands: [EQBand], sampleRate: Double) -> (Double) -> Double {
+        let designs = bands.filter(\.isEnabled).map { coefficients(for: $0, sampleRate: sampleRate) }
+        return { frequency in
+            designs.reduce(0) { $0 + $1.magnitudeDB(at: frequency, sampleRate: sampleRate) }
         }
-        return total
+    }
+
+    private static func coefficients(for band: EQBand, sampleRate: Double) -> BiquadCoefficients {
+        BiquadDesign.coefficients(
+            type: band.type,
+            frequency: band.frequency,
+            gainDB: band.type.usesGain ? band.gainDB : 0,
+            q: band.q,
+            sampleRate: sampleRate
+        )
     }
 
     /// Magnitude response of a single band in decibels.
@@ -624,28 +633,19 @@ public extension EQEngine {
         at frequency: Double,
         sampleRate: Double
     ) -> Double {
-        guard band.isEnabled else { return 0 }
-        let coefficients = BiquadDesign.coefficients(
-            type: band.type,
-            frequency: band.frequency,
-            gainDB: band.type.usesGain ? band.gainDB : 0,
-            q: band.q,
-            sampleRate: sampleRate
-        )
-        return coefficients.magnitudeDB(at: frequency, sampleRate: sampleRate)
+        responseFunction(for: [band], sampleRate: sampleRate)(frequency)
     }
 
     /// Suggests a preamp that keeps the composite curve at or below 0 dB.
     static func suggestedPreampDB(for bands: [EQBand], sampleRate: Double = 48_000) -> Double {
-        var parameters = EQParameters(bands: bands, preampDB: 0, outputBoostDB: 0)
-        parameters.isBypassed = false
+        let response = responseFunction(for: EQParameters.normalised(bands), sampleRate: sampleRate)
         var peak = 0.0
         // 1/24-octave scan across the audible band.
         let steps = 24 * 10
         for index in 0...steps {
             let t = Double(index) / Double(steps)
             let frequency = 20.0 * pow(1000.0, t)
-            let value = magnitudeDB(of: parameters, at: min(frequency, sampleRate * 0.49), sampleRate: sampleRate, includeStaticGain: false)
+            let value = response(min(frequency, sampleRate * 0.49))
             peak = max(peak, value)
         }
         return peak > 0 ? -peak : 0

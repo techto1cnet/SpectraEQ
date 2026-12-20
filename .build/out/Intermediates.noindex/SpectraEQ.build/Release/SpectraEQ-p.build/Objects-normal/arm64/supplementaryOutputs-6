@@ -1,0 +1,11 @@
+{
+  "/Users/kunalpatel/SpectraEQ/SpectraEQ/Sources/SpectraEQ/Models/AppSettings.swift" : {
+    "abi-baseline-json" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ.abi.json",
+    "const-values" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ-primary.swiftconstvalues",
+    "dependencies" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ-primary.d",
+    "diagnostics" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ-primary.dia",
+    "swiftdoc" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ.swiftdoc",
+    "swiftmodule" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ.swiftmodule",
+    "swiftsourceinfo" : "/Users/kunalpatel/SpectraEQ/SpectraEQ/.build/out/Intermediates.noindex/SpectraEQ.build/Release/SpectraEQ-p.build/Objects-normal/arm64/SpectraEQ.swiftsourceinfo"
+  }
+}
