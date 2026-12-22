@@ -667,6 +667,11 @@ import Testing
         XCTAssertEqual(Double(levels!.outputPeak), 0.5 * pow(10, -6.0 / 20.0), accuracy: 0.01)
     }
 
+    @Test func testPreampCannotExceedItsCeiling() {
+        XCTAssertEqual(EQParameters(preampDB: 30).preampDB, EQParameters.maxPreampDB)
+        XCTAssertEqual(EQParameters(preampDB: -40).preampDB, -40)
+    }
+
     @Test func testAnalyzerFeedsReceiveAudio() {
         let frames = 4_096
         let engine = EQEngine(analyzerWindow: 4_096, analyzerHop: 4_096)

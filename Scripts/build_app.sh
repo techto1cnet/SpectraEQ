@@ -66,7 +66,12 @@ mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources/Profiles"
 cp "$BIN_PATH/$APP_NAME" "$CONTENTS/MacOS/$APP_NAME"
 cp "$BIN_PATH/spectraeq-verify" "$CONTENTS/MacOS/spectraeq-verify"
 chmod +x "$CONTENTS/MacOS/$APP_NAME" "$CONTENTS/MacOS/spectraeq-verify"
-# Drop local symbols, roughly halving the binaries. Must happen before signing.
+# Save symbols first so crash reports can still be read, then drop local symbols, which roughly
+# halves the binaries. Must happen before signing.
+for binary in "$APP_NAME" spectraeq-verify; do
+    rm -rf "$BUILD_DIR/$binary-$VERSION.dSYM"
+    dsymutil "$CONTENTS/MacOS/$binary" -o "$BUILD_DIR/$binary-$VERSION.dSYM"
+done
 strip -x "$CONTENTS/MacOS/$APP_NAME" "$CONTENTS/MacOS/spectraeq-verify"
 
 if [[ ! -f "$ROOT/Resources/AutoEq.speqpack" ]]; then
@@ -166,7 +171,9 @@ if [[ $SKIP_VERIFY -eq 0 ]]; then
     fi
     step "Checking the window and background mode"
     "$CONTENTS/MacOS/$APP_NAME" --self-test "$BUILD_DIR"
-    rm -f "$BUILD_DIR/main.png" "$BUILD_DIR/settings.png"
+    step "Checking the front panel controls"
+    "$CONTENTS/MacOS/$APP_NAME" --self-test "$BUILD_DIR" --controls
+    rm -f "$BUILD_DIR/main.png" "$BUILD_DIR/settings.png" "$BUILD_DIR/controls.png"
 fi
 
 # ----------------------------------------------------------------- dmg ----

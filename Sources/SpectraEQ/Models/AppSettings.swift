@@ -78,7 +78,7 @@ struct AppSettings: Codable, Equatable {
         let defaults = AppSettings()
 
         bands = EQParameters.normalised(decode(.bands, defaults.bands))
-        preampDB = decode(.preampDB, defaults.preampDB)
+        preampDB = min(decode(.preampDB, defaults.preampDB), EQParameters.maxPreampDB)
         // Builds 1.2-1.3 stored the boost as a percentage of unity; convert it to the nearest dB.
         let legacy = try? decoder.container(keyedBy: LegacyKeys.self)
         if !container.contains(.outputBoostDB),

@@ -6,6 +6,8 @@ public struct EQParameters: Equatable, Sendable {
     public var bands: [EQBand]
     /// Profile preamp, applied ahead of the filters to leave headroom for boosts.
     public var preampDB: Double
+    /// The most gain a preamp may add. Imported files and old settings are held to it too.
+    public static let maxPreampDB: Double = 12
     /// User-facing output boost, applied after the filters.
     public var outputBoostDB: Double
     /// When true the signal is passed through untouched (still metered).
@@ -25,7 +27,7 @@ public struct EQParameters: Equatable, Sendable {
         balance: Double = 0
     ) {
         self.bands = EQParameters.normalised(bands)
-        self.preampDB = preampDB
+        self.preampDB = min(preampDB, EQParameters.maxPreampDB)
         self.outputBoostDB = outputBoostDB
         self.isBypassed = isBypassed
         self.limiterEnabled = limiterEnabled

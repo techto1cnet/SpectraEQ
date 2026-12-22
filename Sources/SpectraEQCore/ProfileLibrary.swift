@@ -216,15 +216,19 @@ public final class ProfileLibrary {
         var profile = try ParametricEQText.parse(text, name: name, category: "Imported", origin: .imported)
 
         try fileManager.createDirectory(at: importedDirectory, withIntermediateDirectories: true)
-        var destination = importedDirectory.appendingPathComponent("\(sanitise(name)).txt")
+        // Leaves room for a number, so `delete` can rebuild this exact file name from the profile's.
+        let base = String(sanitise(name).prefix(115))
+        var destination = importedDirectory.appendingPathComponent("\(base).txt")
         var suffix = 2
         while fileManager.fileExists(atPath: destination.path) {
-            destination = importedDirectory.appendingPathComponent("\(sanitise(name)) \(suffix).txt")
+            destination = importedDirectory.appendingPathComponent("\(base) \(suffix).txt")
             suffix += 1
         }
         try text.write(to: destination, atomically: true, encoding: .utf8)
 
-        profile.id = "imported.\(ParametricEQText.stableIdentifier(for: destination.deletingPathExtension().lastPathComponent))"
+        // Named after the saved file, so a second copy is told apart and deletes only itself.
+        profile.name = destination.deletingPathExtension().lastPathComponent
+        profile.id = "imported.\(ParametricEQText.stableIdentifier(for: profile.name))"
         imported.append(profile)
         imported.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         return profile

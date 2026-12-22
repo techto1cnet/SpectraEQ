@@ -16,7 +16,7 @@ install.
 | **10-band parametric EQ** | Peak, low/high shelf, low/high pass, band pass, notch and all-pass, each with frequency, gain and Q. |
 | **20 Hz – 20 kHz** | Every band's centre frequency is constrained to the audible range (and kept below Nyquist). |
 | **Output boost** | Independent preamp, and an output level in 1 dB steps from -30 dB to +24 dB, where 0 dB is unchanged. An optional soft-knee limiter stops a boost from clipping. |
-| **Balance** | A slider shifts level between the left and right channels: the channel it leans away from is attenuated, the other stays at its own level. Has no effect on a mono output. |
+| **Balance** | A knob shifts level between the left and right channels: the channel it leans away from is attenuated, the other stays at its own level. Has no effect on a mono output. |
 | **AutoEq profiles** | 8,850 headphone and IEM corrections from [AutoEq](https://github.com/jaakkopasanen/AutoEq), bundled and searchable. |
 | **Import / export** | Reads and writes Equalizer APO / AutoEq `ParametricEQ.txt`. Also imports `GraphicEQ.txt` and fits it to ten bands. |
 | **Spectrum analyser** | Simultaneous pre-EQ and post-EQ curves, six drawing styles, four FFT windows, five resolutions. |
@@ -35,7 +35,8 @@ an input source.
 
 ## Install
 
-Open `SpectraEQ-1.4.0.dmg` and drag **SpectraEQ** to **Applications**.
+Download `SpectraEQ-1.4.0.dmg` from the
+[Releases page](https://github.com/techto1cnet/SpectraEQ/releases), open it and drag **SpectraEQ** to **Applications**.
 
 The build is signed ad-hoc rather than with a Developer ID, so Gatekeeper will not open it on the
 first double-click. Right-click the app and choose **Open**, then confirm — or clear the quarantine
@@ -140,14 +141,14 @@ Sources/SpectraEQCore/    DSP, profile parsing, analyser, themes — no Core Aud
 Sources/SpectraEQAudio/   Core Audio HAL access, shared by the app and the verifier
 Sources/SpectraEQ/        SwiftUI application
 Sources/SpectraEQVerify/  End-to-end verification CLI
-Tests/SpectraEQCoreTests/ 149 unit tests
+Tests/SpectraEQCoreTests/ 157 unit tests
 Resources/AutoEq.speqpack The bundled profile catalogue
 ```
 
 ### Tests and verification
 
 ```sh
-swift test --disable-xctest          # 149 unit tests
+swift test --disable-xctest          # 157 unit tests
 build/SpectraEQ.app/Contents/MacOS/spectraeq-verify   # end-to-end checks
 build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp   # window and background checks
 build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp --controls   # drag and click the front panel

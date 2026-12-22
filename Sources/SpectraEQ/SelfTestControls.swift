@@ -48,8 +48,26 @@ enum ControlTest {
 
         await pause(0.5)
 
+        // The click points below only hold at this size; a short screen can shrink the window.
+        let size = window.contentView?.bounds.size ?? .zero
+        guard size == CGSize(width: 1_080, height: 880) else {
+            print("SKIP  front panel controls  [window is \(Int(size.width)) × \(Int(size.height)), needs 1080 × 880]")
+            return true
+        }
+
+        // Drags only register in the active app, and macOS may refuse to bring a test run forward.
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        await pause(1)
+        guard NSApp.isActive, window.isKeyWindow else {
+            print("SKIP  front panel controls  [app active: \(NSApp.isActive), key window: \(window.isKeyWindow)]")
+            return true
+        }
+
         // Faders.
         var before = settings.bands[0].gainDB
+        await click(66, 405)
+        check(settings.bands[0].gainDB == before, "clicking a fader leaves its gain alone", number(settings.bands[0].gainDB))
         await drag(66, 441, toY: 405)
         check(settings.bands[0].gainDB > before + 5, "fader drags up", "\(number(before)) → \(number(settings.bands[0].gainDB))")
         before = settings.bands[1].gainDB

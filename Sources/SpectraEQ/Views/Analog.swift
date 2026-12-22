@@ -289,7 +289,8 @@ struct Knob: View {
     }
 }
 
-/// A vertical slide fader with a detent at zero.
+/// A vertical slide fader with a detent at zero. It moves only when dragged, so a click cannot
+/// jump the gain.
 struct Fader: View {
     @Environment(\.faceplate) private var face
 
@@ -297,6 +298,9 @@ struct Fader: View {
     var value: Double
     var range: ClosedRange<Double>
     var onChange: (Double) -> Void
+
+    /// The value when the current drag began.
+    @ViewState private var dragStart: Double?
 
     private static let height: CGFloat = 118
     private static let cap: CGFloat = 14
@@ -332,11 +336,17 @@ struct Fader: View {
         }
         .frame(width: 40, height: Self.height)
         .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
-            let t = 1 - Double((drag.location.y - Self.cap / 2) / (Self.height - Self.cap))
-            let raw = range.lowerBound + min(max(t, 0), 1) * (range.upperBound - range.lowerBound)
-            onChange(abs(raw) < 0.7 ? 0 : raw)
-        })
+        .gesture(
+            DragGesture(minimumDistance: 2)
+                .onChanged { drag in
+                    let start = dragStart ?? value
+                    dragStart = start
+                    let perPoint = (range.upperBound - range.lowerBound) / Double(Self.height - Self.cap)
+                    let raw = min(max(start - Double(drag.translation.height) * perPoint, range.lowerBound), range.upperBound)
+                    onChange(abs(raw) < 0.7 ? 0 : raw)
+                }
+                .onEnded { _ in dragStart = nil }
+        )
         .accessibilityRepresentation {
             Slider(value: Binding(get: { value }, set: onChange), in: range) { Text(title) }
         }

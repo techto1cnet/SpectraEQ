@@ -1,4 +1,0 @@
-module SpectraEQAudio {
-header "SpectraEQAudio-Swift.h"
-export *
-}

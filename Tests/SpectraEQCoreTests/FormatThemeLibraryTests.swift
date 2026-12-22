@@ -381,6 +381,21 @@ import Testing
         ))
     }
 
+    @Test func testDeletingASecondCopyLeavesTheFirst() throws {
+        let source = root.appendingPathComponent("Dup.txt")
+        try "Filter 1: ON PK Fc 1000 Hz Gain 2 dB Q 1".write(to: source, atomically: true, encoding: .utf8)
+        library.reload()
+        _ = try library.importProfile(from: source)
+        let second = try library.importProfile(from: source)
+        try library.delete(second)
+        XCTAssertTrue(FileManager.default.fileExists(
+            atPath: library.importedDirectory.appendingPathComponent("Dup.txt").path
+        ))
+        XCTAssertFalse(FileManager.default.fileExists(
+            atPath: library.importedDirectory.appendingPathComponent("Dup 2.txt").path
+        ))
+    }
+
     @Test func testImportRejectsInvalidFilesWithoutWritingAnything() throws {
         let source = root.appendingPathComponent("Nonsense.txt")
         try "nothing useful in here".write(to: source, atomically: true, encoding: .utf8)

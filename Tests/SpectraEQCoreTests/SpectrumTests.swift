@@ -383,6 +383,22 @@ import Testing
         XCTAssertEqual(mailbox.take(), 2, "the newest value wins")
     }
 
+    @Test func testRebuildTransformsUnchangedAudioAgain() {
+        let processor = SpectrumProcessor(configuration: flatConfiguration(), sampleRate: 48_000)
+        let feed = AnalyzerFeed(window: 4_096, hop: 4_096)
+        let tone = (0..<4_096).map { Float(sin(2 * Double.pi * 1_000 * Double($0) / 48_000)) }
+        tone.withUnsafeBufferPointer { feed.write($0.baseAddress!, count: $0.count) }
+        processor.process(feed: feed, deltaTime: 1)
+
+        var changed = processor.configuration
+        changed.resolution = .octaveThird
+        processor.update(configuration: changed)
+        // No new audio has arrived, but the rebuilt display must not stay empty.
+        processor.process(feed: feed, deltaTime: 1)
+
+        XCTAssertGreaterThan(processor.magnitudesDB.max() ?? -200, -20)
+    }
+
     // MARK: Helpers
 
     private func nearestBand(to frequency: Double, in centers: [Double]) -> Int {

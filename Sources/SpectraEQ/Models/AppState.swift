@@ -78,7 +78,8 @@ final class AppState: ObservableObject {
         supportDirectory = support
         store = SettingsStore(url: SettingsStore.defaultURL(supportDirectory: support))
 
-        let loaded = store.load()
+        // The self-test starts from defaults so its results never depend on this Mac's settings.
+        let loaded = isSelfTest ? AppSettings() : store.load()
         settings = loaded
 
         library = ProfileLibrary(
@@ -199,7 +200,7 @@ final class AppState: ObservableObject {
         // With Auto off, the preset's own level is the point: honour it exactly.
         updated.preampDB = updated.autoPreamp
             ? EQEngine.suggestedPreampDB(for: updated.bands, sampleRate: engine.activeSampleRate)
-            : profile.preampDB
+            : min(profile.preampDB, EQParameters.maxPreampDB)
         updated.selectedProfileID = profile.id
         settings = updated
         statusMessage = "Loaded \(profile.name)"

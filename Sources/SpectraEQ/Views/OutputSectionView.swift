@@ -30,7 +30,7 @@ struct OutputSectionView: View {
         control(
             "Preamp",
             reading: String(format: "%+.1f dB", state.settings.preampDB),
-            knob: Knob(title: "Preamp", value: state.settings.preampDB, range: -30...12, resetValue: 0) {
+            knob: Knob(title: "Preamp", value: state.settings.preampDB, range: -30...EQParameters.maxPreampDB, resetValue: 0) {
                 state.settings.preampDB = $0
             }
         ) {
@@ -64,9 +64,12 @@ struct OutputSectionView: View {
                     set: { state.settings.limiterEnabled = $0 }
                 ))
                 .help("Soft-knee peak limiter that prevents the boost from clipping.")
-                // Lights when the limiter is actually pulling the level down.
-                Lamp(isOn: meter.levels.limiterReductionDB < -0.5, color: face.warning)
-                    .help(String(format: "Limiting %.1f dB", meter.levels.limiterReductionDB))
+                // Lights when the limiter is pulling the level down, or the output goes over full scale.
+                Lamp(
+                    isOn: meter.levels.limiterReductionDB < -0.5 || meter.levels.outputPeak > 1.0,
+                    color: face.warning
+                )
+                .help(String(format: "Peak warning. Limiting %.1f dB", meter.levels.limiterReductionDB))
                 Legend(text: "Peak", size: 7)
             }
         }
