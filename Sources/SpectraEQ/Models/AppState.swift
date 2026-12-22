@@ -638,6 +638,8 @@ final class AppState: ObservableObject {
             meterTimer = nil
             return
         }
+        // Drop the peaks held while nobody was looking.
+        _ = engine.eq.takeLevels()
         let timer = Timer(timeInterval: 1.0 / 20.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self, let snapshot = self.engine.eq.takeLevels() else { return }
