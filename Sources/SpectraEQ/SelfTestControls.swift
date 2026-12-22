@@ -97,6 +97,7 @@ enum ControlTest {
         before = settings.preampDB
         await drag(539, 740, toY: 710)
         check(settings.preampDB > before + 4, "preamp knob", "\(number(before)) → \(number(settings.preampDB))")
+        check(!settings.autoPreamp, "preamp knob turns Auto off", "auto \(settings.autoPreamp)")
         await click(539, 740, clicks: 2)
         check(settings.preampDB == 0, "preamp double-click reset", number(settings.preampDB))
 
@@ -125,6 +126,12 @@ enum ControlTest {
 
         // Analyser handle for band 5.
         band = settings.bands[4]
+        await click(502, 165)
+        check(
+            settings.bands[4].frequency == band.frequency && settings.bands[4].gainDB == band.gainDB
+                && state.selectedBandIndex == 4,
+            "clicking near a handle only selects", "\(number(settings.bands[4].frequency)) Hz, band \(state.selectedBandIndex + 1)"
+        )
         await drag(502, 185, toX: 560, toY: 150)
         check(
             settings.bands[4].frequency > band.frequency && settings.bands[4].gainDB > band.gainDB,

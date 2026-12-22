@@ -13,7 +13,7 @@ ROOT="$(pwd)"
 
 APP_NAME="SpectraEQ"
 BUNDLE_ID="com.spectraeq.app"
-VERSION="1.4.0"
+VERSION="1.4.1"
 BUILD_NUMBER="$(date +%Y%m%d)"
 MIN_MACOS="14.2"
 

@@ -31,6 +31,8 @@ struct OutputSectionView: View {
             "Preamp",
             reading: String(format: "%+.1f dB", state.settings.preampDB),
             knob: Knob(title: "Preamp", value: state.settings.preampDB, range: -30...EQParameters.maxPreampDB, resetValue: 0) {
+                // Setting it by hand takes over from Auto, which would otherwise overwrite it.
+                state.settings.autoPreamp = false
                 state.settings.preampDB = $0
             }
         ) {

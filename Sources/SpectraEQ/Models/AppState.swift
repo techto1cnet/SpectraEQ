@@ -62,6 +62,8 @@ final class AppState: ObservableObject {
     private var wakeObserver: NSObjectProtocol?
     private var activity: NSObjectProtocol?
     private var cachedProfile: EQProfile?
+    /// The error the engine last put on screen, so a restart clears only its own.
+    private var engineMessage: String?
     /// Whether the user wants the engine on, even while no device is available.
     private var wantsEngine = false
     private var startedOutputUID: String?
@@ -234,6 +236,10 @@ final class AppState: ObservableObject {
     }
 
     func saveCurrentAsPreset(named name: String) {
+        guard !isLibraryLoading else {
+            errorMessage = "Profiles are still loading. Try saving again in a moment."
+            return
+        }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
             errorMessage = "Give the preset a name first."
@@ -382,10 +388,12 @@ final class AppState: ObservableObject {
         case .running:
             spectrum.update(sampleRate: engine.activeSampleRate)
             refreshFormatDescription()
-            errorMessage = engine.inputError.map { "System audio is running, but the input source is not: \($0)" }
-                ?? engine.exclusiveError.map {
-                    "Exclusive mode is unavailable, so the input source is shared with other apps: \($0)"
-                }
+            showEngineError(
+                engine.inputError.map { "System audio is running, but the input source is not: \($0)" }
+                    ?? engine.exclusiveError.map {
+                        "Exclusive mode is unavailable, so the input source is shared with other apps: \($0)"
+                    }
+            )
             inputStatus = engine.inputError == nil
                 ? inputDevices.first { $0.uid == startedInputUID }.map { "Mixing in \($0.displayName)" } : nil
             watchSampleRates()
@@ -397,7 +405,7 @@ final class AppState: ObservableObject {
                 )
             }
         case .failed(let reason):
-            errorMessage = reason
+            showEngineError(reason)
             spectrum.clear()
             endActivity()
         case .stopped:
@@ -408,6 +416,17 @@ final class AppState: ObservableObject {
         case .starting:
             break
         }
+    }
+
+    /// Shows the engine's error, or with nil removes the one it showed before. Errors from anywhere
+    /// else stay until dismissed.
+    private func showEngineError(_ message: String?) {
+        if let message {
+            errorMessage = message
+        } else if errorMessage == engineMessage {
+            errorMessage = nil
+        }
+        engineMessage = message
     }
 
     private func endActivity() {
@@ -433,7 +452,7 @@ final class AppState: ObservableObject {
         guard let target = routedOutputUID else {
             startedOutputUID = nil
             engine.stop()
-            errorMessage = "No output device is connected. Equalising resumes when one returns."
+            showEngineError("No output device is connected. Equalising resumes when one returns.")
             return
         }
         if target != startedOutputUID {

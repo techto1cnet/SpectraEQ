@@ -47,6 +47,8 @@ struct AnalyzerView: View {
 
     /// Band being dragged, if any.
     @ViewState private var dragBand: Int?
+    /// Set once a press has moved far enough to count as a drag.
+    @ViewState private var isDragging = false
     @ViewState private var hoverPoint: CGPoint?
 
     private static let gridFrequencies: [Double] = [
@@ -114,6 +116,9 @@ struct AnalyzerView: View {
                 dragBand = index
                 guard let index else { return }
                 state.selectedBandIndex = index
+                // A click only selects; values change once the pointer has really moved.
+                guard isDragging || hypot(value.translation.width, value.translation.height) >= 2 else { return }
+                isDragging = true
 
                 let frequency = geometry.frequency(forX: value.location.x)
                 let gain = geometry.db(forY: value.location.y)
@@ -123,7 +128,10 @@ struct AnalyzerView: View {
                     if band.type.usesGain { band.gainDB = gain }
                 }
             }
-            .onEnded { _ in dragBand = nil }
+            .onEnded { _ in
+                dragBand = nil
+                isDragging = false
+            }
     }
 
     /// Finds the closest enabled-or-not band handle within a generous hit radius.

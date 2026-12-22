@@ -35,7 +35,7 @@ an input source.
 
 ## Install
 
-Download `SpectraEQ-1.4.0.dmg` from the
+Download `SpectraEQ-1.4.1.dmg` from the
 [Releases page](https://github.com/techto1cnet/SpectraEQ/releases), open it and drag **SpectraEQ** to **Applications**.
 
 The build is signed ad-hoc rather than with a Developer ID, so Gatekeeper will not open it on the
@@ -141,14 +141,14 @@ Sources/SpectraEQCore/    DSP, profile parsing, analyser, themes — no Core Aud
 Sources/SpectraEQAudio/   Core Audio HAL access, shared by the app and the verifier
 Sources/SpectraEQ/        SwiftUI application
 Sources/SpectraEQVerify/  End-to-end verification CLI
-Tests/SpectraEQCoreTests/ 157 unit tests
+Tests/SpectraEQCoreTests/ 159 unit tests
 Resources/AutoEq.speqpack The bundled profile catalogue
 ```
 
 ### Tests and verification
 
 ```sh
-swift test --disable-xctest          # 157 unit tests
+swift test --disable-xctest          # 159 unit tests
 build/SpectraEQ.app/Contents/MacOS/spectraeq-verify   # end-to-end checks
 build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp   # window and background checks
 build/SpectraEQ.app/Contents/MacOS/SpectraEQ --self-test /tmp --controls   # drag and click the front panel

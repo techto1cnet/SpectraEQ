@@ -59,6 +59,15 @@ public struct LevelSnapshot: Equatable, Sendable {
     public var outputPeak: Float = 0
     public var limiterReductionDB: Float = 0
     public init() {}
+
+    /// The loudest peaks and deepest limiting of two snapshots.
+    func holdingPeaks(of other: LevelSnapshot) -> LevelSnapshot {
+        var result = self
+        result.inputPeak = max(inputPeak, other.inputPeak)
+        result.outputPeak = max(outputPeak, other.outputPeak)
+        result.limiterReductionDB = min(limiterReductionDB, other.limiterReductionDB)
+        return result
+    }
 }
 
 /// Real-time parametric equaliser: ten bands, preamp, output boost and a safety limiter.
@@ -143,7 +152,6 @@ public final class EQEngine: @unchecked Sendable {
     private var scratchCapacity: Int
 
     private let levelMailbox = RealtimeMailbox<LevelSnapshot>()
-    private var pendingLevels = LevelSnapshot()
 
     // MARK: Init
 
@@ -236,6 +244,7 @@ public final class EQEngine: @unchecked Sendable {
         for index in chainA.states.indices { chainA.states[index].reset() }
         for index in chainB.states.indices { chainB.states[index].reset() }
         limiterEnvelope = 1.0
+        _ = levelMailbox.take()
         preFeed.clear()
         postFeed.clear()
     }
@@ -412,10 +421,12 @@ public final class EQEngine: @unchecked Sendable {
         monoSum(from: buffer, frames: frames, channels: channels, into: monoScratch)
         postFeed.write(monoScratch, count: frames)
 
-        pendingLevels.inputPeak = inputPeak
-        pendingLevels.outputPeak = outputPeak
-        pendingLevels.limiterReductionDB = Float(20.0 * log10(max(limiterEnvelope, 1e-6)))
-        levelMailbox.tryPost(pendingLevels)
+        var levels = LevelSnapshot()
+        levels.inputPeak = inputPeak
+        levels.outputPeak = outputPeak
+        levels.limiterReductionDB = Float(20.0 * log10(max(limiterEnvelope, 1e-6)))
+        // Blocks arrive faster than the screen reads them, so hold the peaks until it does.
+        levelMailbox.tryPost(levels) { $1.holdingPeaks(of: $0) }
     }
 
     private func monoSum(
@@ -555,7 +566,8 @@ public final class EQEngine: @unchecked Sendable {
                 }
             }
 
-            if limiterEnabled {
+            // Full bypass must leave the signal exactly as it came in.
+            if limiterEnabled && dry < 1 {
                 var blockPeak: Double = 0
                 for channel in 0..<channels {
                     let out = buffer + channel * frames + offset

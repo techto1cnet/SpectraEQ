@@ -28,9 +28,10 @@ public final class RealtimeMailbox<Value>: @unchecked Sendable {
     }
 
     /// Audio-thread send. Drops the value rather than waiting if the lock is busy.
-    public func tryPost(_ value: Value) {
+    /// `merge` folds it into a value the reader has not collected yet.
+    public func tryPost(_ value: Value, merge: (_ unread: Value, _ new: Value) -> Value) {
         guard os_unfair_lock_trylock(lock) else { return }
-        pending = value
+        pending = pending.map { merge($0, value) } ?? value
         os_unfair_lock_unlock(lock)
     }
 

@@ -667,6 +667,23 @@ import Testing
         XCTAssertEqual(Double(levels!.outputPeak), 0.5 * pow(10, -6.0 / 20.0), accuracy: 0.01)
     }
 
+    @Test func testMetersHoldThePeakUntilRead() {
+        let engine = EQEngine()
+        var loud = [Float](repeating: 0.8, count: 1_024)
+        var quiet = [Float](repeating: 0.1, count: 1_024)
+        engine.process(planar: &loud, frames: 512, channels: 2)
+        engine.process(planar: &quiet, frames: 512, channels: 2)
+        XCTAssertEqual(engine.takeLevels()?.inputPeak ?? 0, 0.8, accuracy: 1e-6)
+    }
+
+    @Test func testBypassLeavesFullScaleAudioAlone() {
+        let engine = EQEngine()
+        engine.applyImmediately(EQParameters(isBypassed: true, limiterEnabled: true))
+        var block = [Float](repeating: 1, count: 1_024)
+        engine.process(planar: &block, frames: 512, channels: 2)
+        XCTAssertEqual(block, [Float](repeating: 1, count: 1_024))
+    }
+
     @Test func testPreampCannotExceedItsCeiling() {
         XCTAssertEqual(EQParameters(preampDB: 30).preampDB, EQParameters.maxPreampDB)
         XCTAssertEqual(EQParameters(preampDB: -40).preampDB, -40)
