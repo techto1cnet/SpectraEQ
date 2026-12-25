@@ -18,6 +18,7 @@ struct AppSettings: Codable, Equatable {
 
     // Appearance
     var faceplate: Faceplate = .silver
+    var meterFace: MeterFace = .cream
     var themeID: String = Theme.dial.id
     var analyzerStyle: AnalyzerStyle = .gradientBars
     var analyzerResolution: AnalyzerResolution = .octaveTwelfth
@@ -94,6 +95,7 @@ struct AppSettings: Codable, Equatable {
         balance = min(max(decode(.balance, defaults.balance), -1), 1)
 
         faceplate = decode(.faceplate, defaults.faceplate)
+        meterFace = decode(.meterFace, defaults.meterFace)
         // Settings saved before the analog front panel start on its matching dial colours.
         themeID = container.contains(.faceplate) ? decode(.themeID, defaults.themeID) : defaults.themeID
         analyzerStyle = decode(.analyzerStyle, defaults.analyzerStyle)

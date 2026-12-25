@@ -30,6 +30,50 @@ enum Faceplate: String, Codable, CaseIterable, Identifiable {
     var warning: Color { Color(red: 0.78, green: 0.12, blue: 0.08) }
 }
 
+/// The look of the VU meter cards. Independent of the faceplate so a black panel can still
+/// carry cream meters, as real hardware often does.
+enum MeterFace: String, Codable, CaseIterable, Identifiable {
+    case cream = "Cream"
+    case studioBlack = "Studio Black"
+    case sifamBlue = "Sifam Blue"
+    case mint = "Mint"
+    case crimson = "Crimson"
+    case slate = "Slate"
+
+    var id: String { rawValue }
+
+    /// Dial background, lit centre first.
+    var dial: (Color, Color) {
+        switch self {
+        case .cream: return (Color(red: 1, green: 0.93, blue: 0.70), Color(red: 0.87, green: 0.68, blue: 0.36))
+        case .studioBlack: return (Color(white: 0.22), Color(white: 0.06))
+        case .sifamBlue: return (Color(red: 0.62, green: 0.84, blue: 0.96), Color(red: 0.20, green: 0.42, blue: 0.66))
+        case .mint: return (Color(red: 0.80, green: 0.96, blue: 0.84), Color(red: 0.31, green: 0.62, blue: 0.47))
+        case .crimson: return (Color(red: 0.96, green: 0.58, blue: 0.52), Color(red: 0.48, green: 0.09, blue: 0.08))
+        case .slate: return (Color(red: 0.78, green: 0.80, blue: 0.84), Color(red: 0.42, green: 0.45, blue: 0.50))
+        }
+    }
+
+    /// Scale printing and lettering.
+    var ink: Color {
+        switch self {
+        case .cream, .sifamBlue, .mint, .slate: return Color(white: 0.12)
+        case .studioBlack, .crimson: return Color(white: 0.95)
+        }
+    }
+
+    /// The -6 dB and above portion of the scale.
+    var redZone: Color {
+        switch self {
+        case .cream, .sifamBlue, .mint, .slate: return Color(red: 0.72, green: 0.10, blue: 0.06)
+        case .studioBlack: return Color(red: 1.0, green: 0.36, blue: 0.26)
+        case .crimson: return Color(red: 1.0, green: 0.86, blue: 0.35)
+        }
+    }
+
+    var needle: Color { ink }
+}
+
 private struct FaceplateKey: EnvironmentKey {
     static let defaultValue = Faceplate.silver
 }
@@ -358,6 +402,7 @@ struct NeedleMeter: View {
     var title: String
     /// Linear peak, where 1 is full scale.
     var peak: Float
+    var meterFace: MeterFace = .cream
 
     private static let floorDB = -48.0
 
@@ -368,9 +413,9 @@ struct NeedleMeter: View {
 
     var body: some View {
         ZStack {
-            MeterCard(title: title)
+            MeterCard(title: title, meterFace: meterFace)
             Needle(level: level)
-                .stroke(Color(white: 0.08), lineWidth: 1.3)
+                .stroke(meterFace.needle, lineWidth: 1.3)
                 .animation(.easeOut(duration: 0.12), value: level)
         }
         .frame(width: 168, height: 92)
@@ -410,17 +455,18 @@ private struct Needle: Shape {
 
 private struct MeterCard: View {
     var title: String
+    var meterFace: MeterFace
 
     var body: some View {
         Canvas { context, size in
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(
-                Gradient(colors: [Color(red: 1, green: 0.93, blue: 0.70), Color(red: 0.87, green: 0.68, blue: 0.36)]),
+                Gradient(colors: [meterFace.dial.0, meterFace.dial.1]),
                 center: CGPoint(x: size.width / 2, y: size.height * 0.7),
                 startRadius: 0, endRadius: size.width * 0.65
             ))
             let radius = size.height - 20
-            let ink = Color(white: 0.12)
-            let red = Color(red: 0.72, green: 0.10, blue: 0.06)
+            let ink = meterFace.ink
+            let red = meterFace.redZone
             for db in stride(from: -48, through: 0, by: 6) {
                 let level = 1 + Double(db) / 48
                 var tick = Path()

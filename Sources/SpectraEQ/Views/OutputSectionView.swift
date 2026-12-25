@@ -12,8 +12,8 @@ struct OutputSectionView: View {
         Panel(title: "Output") {
             HStack(alignment: .top, spacing: 0) {
                 HStack(spacing: 10) {
-                    NeedleMeter(title: "Input", peak: meter.levels.inputPeak)
-                    NeedleMeter(title: "Output", peak: meter.levels.outputPeak)
+                    NeedleMeter(title: "Input", peak: meter.levels.inputPeak, meterFace: state.settings.meterFace)
+                    NeedleMeter(title: "Output", peak: meter.levels.outputPeak, meterFace: state.settings.meterFace)
                 }
                 .padding(.top, 6)
                 Spacer(minLength: 8)

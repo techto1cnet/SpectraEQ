@@ -29,6 +29,18 @@ struct AppearanceView: View {
                         .labelsHidden()
                     }
 
+                    labelled("VU Meters") {
+                        Picker("", selection: Binding(
+                            get: { state.settings.meterFace },
+                            set: { state.settings.meterFace = $0 }
+                        )) {
+                            ForEach(MeterFace.allCases) { meter in
+                                Text(meter.rawValue).tag(meter)
+                            }
+                        }
+                        .labelsHidden()
+                    }
+
                     labelled("Display Colours") {
                         Picker("", selection: Binding(
                             get: { state.settings.themeID },

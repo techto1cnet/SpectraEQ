@@ -55,10 +55,28 @@ private struct BandStrip: View {
                 .font(.scale(12))
                 .foregroundStyle(band.isEnabled ? face.ink : face.subdued)
 
-            Text(band.frequencyLabel)
-                .font(.scale(10))
-                .foregroundStyle(face.subdued)
-                .lineLimit(1)
+            // Side by side so the strip keeps the height it had with a plain frequency label.
+            HStack(spacing: 3) {
+                StripField(
+                    title: "Frequency for band \(index + 1)",
+                    value: band.frequency,
+                    range: BiquadDesign.minFrequency...BiquadDesign.maxFrequency,
+                    fractionDigits: 0
+                ) { newValue in
+                    state.selectedBandIndex = index
+                    state.updateBand(at: index) { $0.frequency = newValue }
+                }
+
+                StripField(
+                    title: "Q for band \(index + 1)",
+                    value: band.q,
+                    range: BiquadDesign.minQ...BiquadDesign.maxQ,
+                    fractionDigits: 2
+                ) { newValue in
+                    state.selectedBandIndex = index
+                    state.updateBand(at: index) { $0.q = newValue }
+                }
+            }
 
             Button {
                 state.updateBand(at: index) { $0.isEnabled.toggle() }
@@ -76,6 +94,35 @@ private struct BandStrip: View {
         .overlay(alignment: .trailing) { face.groove.frame(width: 1) }
         .contentShape(Rectangle())
         .onTapGesture { state.selectedBandIndex = index }
+    }
+}
+
+/// Narrow readout window inside a band strip that accepts a typed value.
+private struct StripField: View {
+    let title: String
+    let value: Double
+    let range: ClosedRange<Double>
+    let fractionDigits: Int
+    let onChange: (Double) -> Void
+
+    var body: some View {
+        TextField(
+            title,
+            value: Binding(
+                get: { value },
+                set: { onChange(min(max($0, range.lowerBound), range.upperBound)) }
+            ),
+            format: .number.precision(.fractionLength(fractionDigits)).grouping(.never)
+        )
+        .textFieldStyle(.plain)
+        .font(.scale(10))
+        .foregroundStyle(Color(red: 1, green: 0.78, blue: 0.42))
+        .multilineTextAlignment(.center)
+        .tint(Color(red: 1, green: 0.78, blue: 0.42))
+        .padding(.vertical, 2)
+        .frame(width: 44)
+        .recessed(Color(white: 0.08))
+        .accessibilityLabel(title)
     }
 }
 
@@ -183,6 +230,7 @@ private struct BandInspector: View {
                 .font(.scale(14))
                 .foregroundStyle(Color(red: 1, green: 0.78, blue: 0.42))
                 .multilineTextAlignment(.trailing)
+                .tint(Color(red: 1, green: 0.78, blue: 0.42))
                 .padding(.horizontal, 6)
                 .padding(.vertical, 3)
                 .frame(width: 70)

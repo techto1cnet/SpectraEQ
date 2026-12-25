@@ -91,6 +91,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 rootView: ContentView().environmentObject(state).environmentObject(state.meter)
             )
             created.setContentSize(NSSize(width: 1_080, height: 880))
+            created.initialFirstResponder = created.contentView
             created.center()
             if selfTestDirectory == nil { created.setFrameAutosaveName("SpectraEQMain") }
             window = created
@@ -98,6 +99,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         state.setWindowVisible(true)
         window?.deminiaturize(nil)
         window?.makeKeyAndOrderFront(nil)
+        // Otherwise the first band's frequency field takes focus and its selection hides the
+        // value behind a highlight block, and the next click anywhere is spent ending that edit.
+        // After the run loop turn, so it also undoes the focus SwiftUI takes once it has laid out.
+        DispatchQueue.main.async { [weak window] in
+            window?.makeFirstResponder(window?.contentView)
+        }
         NSApp.activate(ignoringOtherApps: true)
     }
 
