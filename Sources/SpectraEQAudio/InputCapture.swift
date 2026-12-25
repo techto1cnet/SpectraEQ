@@ -28,7 +28,8 @@ final class InputCapture {
             AudioObjectProperty.address(kAudioStreamPropertyVirtualFormat),
             defaultValue: AudioStreamBasicDescription()
         )
-        guard format.isFloat, format.mBitsPerChannel == 32, format.mSampleRate > 0 else {
+        // The render block reads only the first buffer, so planar (per-channel) input would lose channels.
+        guard format.isFloat, format.mBitsPerChannel == 32, format.mSampleRate > 0, format.isInterleaved else {
             throw CoreAudioError(
                 status: kAudioHardwareUnsupportedOperationError,
                 operation: "reading \(device.displayName) (\(format.shortDescription))"
