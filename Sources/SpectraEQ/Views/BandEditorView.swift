@@ -33,7 +33,25 @@ private struct BandStrip: View {
         VStack(spacing: 5) {
             HStack(spacing: 4) {
                 Text("\(index + 1)").font(.scale(12))
-                Text(band.type.rawValue).font(.legend(8))
+                // The same shapes the inspector offers, pickable without selecting the band first.
+                Menu {
+                    ForEach(FilterType.allCases) { type in
+                        Button(type.displayName) {
+                            state.selectedBandIndex = index
+                            state.updateBand(at: index) { $0.type = type }
+                        }
+                    }
+                } label: {
+                    // A menu label would otherwise take the system accent colour, not the panel ink.
+                    Text(band.type.rawValue)
+                        .font(.legend(8))
+                        .foregroundStyle(isSelected ? face.ink : face.subdued)
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help("Filter shape for band \(index + 1)")
+                .accessibilityLabel("Band \(index + 1) filter type")
             }
             .foregroundStyle(isSelected ? face.ink : face.subdued)
 
