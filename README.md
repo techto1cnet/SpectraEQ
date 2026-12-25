@@ -35,7 +35,7 @@ an input source.
 
 ## Install
 
-Download `SpectraEQ-1.4.2.dmg` from the
+Download `SpectraEQ-1.4.3.dmg` from the
 [Releases page](https://github.com/techto1cnet/SpectraEQ/releases), open it and drag **SpectraEQ** to **Applications**.
 
 The build is signed ad-hoc rather than with a Developer ID, so Gatekeeper will not open it on the
